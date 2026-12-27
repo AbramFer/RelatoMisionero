@@ -2,15 +2,18 @@ package misionero.y.rumbo.ui.screens
 
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,68 +21,47 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.outlined.CloudSync
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
-import androidx.compose.material.icons.outlined.PlayCircle
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.TabRowDefaults
+import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import misionero.y.rumbo.data.RemoteContentConfig
 import misionero.y.rumbo.data.UserPrefsState
 import misionero.y.rumbo.model.MissionEdition
 import misionero.y.rumbo.model.MissionStory
-import misionero.y.rumbo.model.QuarterData
 import misionero.y.rumbo.ui.HomeUiState
-import misionero.y.rumbo.ui.theme.AmberAccent
-import misionero.y.rumbo.ui.theme.NavyDark
-import misionero.y.rumbo.ui.theme.NavyLight
-import misionero.y.rumbo.ui.theme.NavyPrimary
-import misionero.y.rumbo.ui.theme.SuccessGreen
-import java.text.NumberFormat
-import java.util.Locale
+import misionero.y.rumbo.ui.components.imageOutlineColor
+import misionero.y.rumbo.ui.components.pressScale
+import misionero.y.rumbo.ui.components.quarterCoverRes
+import misionero.y.rumbo.ui.components.storyPhotoRes
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -90,77 +72,101 @@ fun HomeScreen(
     onSelectEdition: (MissionEdition) -> Unit,
     onStoryClick: (String) -> Unit,
     onSyncClick: () -> Unit,
-    onDismissSyncMessage: () -> Unit
+    modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val snackbarHostState = remember { SnackbarHostState() }
-    var projectsExpanded by remember { mutableStateOf(false) }
 
-    LaunchedEffect(uiState.syncMessage) {
-        val msg = uiState.syncMessage ?: return@LaunchedEffect
-        snackbarHostState.showSnackbar(msg)
-        onDismissSyncMessage()
-    }
-
-    Scaffold(
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        topBar = {
-            TopAppBar(
-                title = {
-                    Column {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        TopAppBar(
+            title = {
+                Column {
+                    Text(
+                        text = "Relato Misionero",
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                    uiState.quarter?.let { q ->
                         Text(
-                            text = "Relato Misionero",
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold
+                            text = "${q.title} · ${q.division}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
-                        uiState.quarter?.let { q ->
-                            Text(
-                                text = "${q.title} • ${q.division}",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
                     }
-                },
-                actions = {
-                    IconButton(onClick = onSyncClick, enabled = !uiState.isSyncing) {
-                        if (uiState.isSyncing) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(20.dp),
-                                strokeWidth = 2.dp
-                            )
-                        } else {
-                            Icon(
-                                imageVector = Icons.Outlined.CloudSync,
-                                contentDescription = "Sincronizar trimestre"
-                            )
-                        }
+                }
+            },
+            actions = {
+                IconButton(onClick = onSyncClick, enabled = !uiState.isSyncing) {
+                    if (uiState.isSyncing) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(18.dp),
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Outlined.CloudSync,
+                            contentDescription = "Sincronizar trimestre",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
-                )
+                }
+            },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.background
             )
+        )
+
+        // Clean native underline tabs (Adultos | Infantil)
+        val selectedIndex = MissionEdition.entries.indexOf(userPrefs.selectedEdition)
+        TabRow(
+            selectedTabIndex = selectedIndex,
+            containerColor = MaterialTheme.colorScheme.background,
+            contentColor = MaterialTheme.colorScheme.primary,
+            indicator = { tabPositions ->
+                if (selectedIndex < tabPositions.size) {
+                    TabRowDefaults.SecondaryIndicator(
+                        modifier = Modifier.tabIndicatorOffset(tabPositions[selectedIndex]),
+                        height = 2.dp,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+            },
+            divider = {
+                HorizontalDivider(thickness = 0.5.dp, color = MaterialTheme.colorScheme.outline)
+            }
+        ) {
+            MissionEdition.entries.forEach { edition ->
+                val isSelected = userPrefs.selectedEdition == edition
+                Tab(
+                    selected = isSelected,
+                    onClick = { onSelectEdition(edition) },
+                    text = {
+                        Text(
+                            text = edition.labelEs,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            color = if (isSelected) MaterialTheme.colorScheme.onBackground
+                            else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                )
+            }
         }
-    ) { innerPadding ->
+
         when {
             uiState.isLoading -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(strokeWidth = 2.dp)
                 }
             }
             uiState.error != null -> {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(innerPadding)
                         .padding(24.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -177,34 +183,13 @@ fun HomeScreen(
                 val readCount = stories.count { it.id in userPrefs.readStoryIds }
 
                 LazyColumn(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(bottom = 24.dp)
                 ) {
-                    // Edition selector (Adultos / Infantil)
-                    item {
-                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                            MissionEdition.entries.forEachIndexed { index, edition ->
-                                SegmentedButton(
-                                    selected = userPrefs.selectedEdition == edition,
-                                    onClick = { onSelectEdition(edition) },
-                                    shape = SegmentedButtonDefaults.itemShape(
-                                        index = index,
-                                        count = MissionEdition.entries.size
-                                    )
-                                ) {
-                                    Text(text = edition.labelEs)
-                                }
-                            }
-                        }
-                    }
-
-                    // Featured Sabbath Hero Card
+                    // Editorial photographic lead feature (no gradient card, no eyebrow pill)
                     featuredStory?.let { (story, isToday) ->
-                        item {
-                            FeaturedSabbathCard(
+                        item(key = "featured") {
+                            EditorialFeaturedStory(
                                 story = story,
                                 isToday = isToday,
                                 isRead = story.id in userPrefs.readStoryIds,
@@ -219,85 +204,51 @@ fun HomeScreen(
                         }
                     }
 
-                    // Quarter Projects & Division Info Card
-                    item {
-                        QuarterOverviewCard(
-                            quarter = quarter,
-                            expanded = projectsExpanded,
-                            onToggle = { projectsExpanded = !projectsExpanded }
-                        )
-                    }
-
-                    // Section header with progress
-                    item {
-                        Row(
+                    // Structural divider + section title
+                    item(key = "section_header") {
+                        Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(top = 4.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                                .padding(top = 8.dp)
                         ) {
-                            Text(
-                                text = "Relatos del Trimestre",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Surface(
-                                shape = RoundedCornerShape(20.dp),
+                            HorizontalDivider(
+                                thickness = 8.dp,
                                 color = MaterialTheme.colorScheme.surfaceVariant
+                            )
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 10.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "$readCount / ${stories.size} leídos",
+                                    text = "Sábados del trimestre",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onBackground
+                                )
+                                Text(
+                                    text = "$readCount de ${stories.size} leídos",
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                         }
                     }
 
-                    // Weekly stories list
-                    items(stories, key = { it.id }) { story ->
-                        WeeklyStoryCard(
+                    // Clean hairline editorial list (no repetitive boxed cards)
+                    itemsIndexed(stories, key = { _, s -> s.id }) { index, story ->
+                        EditorialStoryRow(
                             story = story,
                             isRead = story.id in userPrefs.readStoryIds,
                             isFeatured = featuredStory?.first?.id == story.id,
                             onClick = { onStoryClick(story.id) }
                         )
-                    }
-
-                    item {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = 8.dp, bottom = 24.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            Text(
-                                text = if (userPrefs.lastSyncedAt.isNotBlank()) {
-                                    "Relato Misionero v16.0 • Sincronizado: ${userPrefs.lastSyncedAt}"
-                                } else {
-                                    "Relato Misionero v16.0 • Lectura offline disponible"
-                                },
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Text(
-                                text = "Política de privacidad",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .clickable {
-                                        context.startActivity(
-                                            Intent(
-                                                Intent.ACTION_VIEW,
-                                                Uri.parse(RemoteContentConfig.PRIVACY_POLICY_URL)
-                                            )
-                                        )
-                                    }
-                                    .padding(horizontal = 8.dp, vertical = 4.dp)
+                        if (index < stories.lastIndex) {
+                            HorizontalDivider(
+                                modifier = Modifier.padding(horizontal = 20.dp),
+                                thickness = 0.5.dp,
+                                color = MaterialTheme.colorScheme.outline
                             )
                         }
                     }
@@ -308,415 +259,226 @@ fun HomeScreen(
 }
 
 @Composable
-private fun FeaturedSabbathCard(
+private fun EditorialFeaturedStory(
     story: MissionStory,
     isToday: Boolean,
     isRead: Boolean,
     onReadClick: () -> Unit,
     onVideoClick: () -> Unit
 ) {
-    Card(
-        shape = RoundedCornerShape(22.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(NavyDark, NavyPrimary, NavyLight)
-                    )
-                )
-                .padding(20.dp)
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Surface(
-                        color = AmberAccent,
-                        shape = RoundedCornerShape(20.dp)
-                    ) {
-                        Text(
-                            text = if (isToday) "ESTE SÁBADO • ${story.dateLabel.uppercase()}"
-                            else "PRÓXIMO SÁBADO • ${story.dateLabel.uppercase()}",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                        )
-                    }
-                    if (isRead) {
-                        Icon(
-                            imageVector = Icons.Outlined.CheckCircle,
-                            contentDescription = "Leído",
-                            tint = Color(0xFF81E6A9),
-                            modifier = Modifier.size(22.dp)
-                        )
-                    }
-                }
+    val outlineColor = imageOutlineColor()
+    val readInteraction = remember { MutableInteractionSource() }
+    val videoInteraction = remember { MutableInteractionSource() }
 
-                Text(
-                    text = "${story.flagEmoji}  ${story.country}",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = Color(0xFFD7E6F5)
-                )
-
-                Text(
-                    text = story.title,
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = Color.White
-                )
-
-                if (story.summary.isNotBlank()) {
-                    Text(
-                        text = story.summary,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = Color(0xFFE3ECF5),
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    if (story.protagonist.isNotBlank()) {
-                        Text(
-                            text = "Por ${story.protagonist}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = Color(0xFFF6D3A3)
-                        )
-                    }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Outlined.Schedule,
-                            contentDescription = null,
-                            tint = Color(0xFFD7E6F5),
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = "${story.estimatedMinutes} min",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = Color(0xFFD7E6F5)
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Button(
-                        onClick = onReadClick,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.White,
-                            contentColor = NavyDark
-                        ),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.MenuBook,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text("Leer relato", fontWeight = FontWeight.Bold)
-                    }
-
-                    OutlinedButton(
-                        onClick = onVideoClick,
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = Color.White
-                        ),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0x88FFFFFF)),
-                        shape = RoundedCornerShape(14.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.PlayCircle,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text("Video")
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun QuarterOverviewCard(
-    quarter: QuarterData,
-    expanded: Boolean,
-    onToggle: () -> Unit
-) {
-    val numberFmt = remember { NumberFormat.getIntegerInstance(Locale("es")) }
-
-    Card(
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
-        border = androidx.compose.foundation.BorderStroke(
-            1.dp,
-            MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
-        ),
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onToggle)
+            .padding(horizontal = 20.dp, vertical = 18.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.secondaryContainer),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Public,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
-                    Column {
-                        Text(
-                            text = "Proyectos del 13.º Sábado",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = quarter.division,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-                Icon(
-                    imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
-                    contentDescription = if (expanded) "Ocultar" else "Expandir",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+        // Real official cover photography with 1px neutral image outline
+        Image(
+            painter = painterResource(id = quarterCoverRes()),
+            contentDescription = story.title,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(16f / 10f)
+                .clip(RoundedCornerShape(10.dp))
+                .border(1.dp, outlineColor, RoundedCornerShape(10.dp))
+                .clickable(onClick = onReadClick)
+        )
 
-            AnimatedVisibility(visible = expanded) {
-                Column(
-                    modifier = Modifier.padding(top = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    if (quarter.divisionSummary.isNotBlank()) {
-                        Text(
-                            text = quarter.divisionSummary,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
+        // Headline leads directly — no floating pill or eyebrow above it
+        Text(
+            text = story.title,
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.onBackground
+        )
 
-                    quarter.divisionStats?.let { stats ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            StatPill(
-                                label = "Iglesias",
-                                value = numberFmt.format(stats.churches),
-                                modifier = Modifier.weight(1f)
-                            )
-                            StatPill(
-                                label = "Miembros",
-                                value = numberFmt.format(stats.members),
-                                modifier = Modifier.weight(1f)
-                            )
-                        }
-                    }
-
-                    quarter.projects.forEachIndexed { idx, project ->
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalAlignment = Alignment.Top
-                        ) {
-                            Text(
-                                text = "${idx + 1}.",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.secondary,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Column {
-                                Text(
-                                    text = "${project.country} (${project.city})",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Bold
-                                )
-                                Text(
-                                    text = project.title,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun StatPill(label: String, value: String, modifier: Modifier = Modifier) {
-    Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant,
-        modifier = modifier
-    ) {
-        Column(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+        // Clean typographic metadata line with tabular numbers
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
-                text = value,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
+                text = if (isToday) "Este sábado, ${story.dateLabel}" else "Sábado ${story.dateLabel}",
+                style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
-                text = label,
-                style = MaterialTheme.typography.labelSmall,
+                text = "·",
+                style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            Text(
+                text = "${story.country} · ${story.estimatedMinutes} min",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (isRead) {
+                Icon(
+                    imageVector = Icons.Filled.CheckCircle,
+                    contentDescription = "Leído",
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
+        }
+
+        if (story.summary.isNotBlank()) {
+            Text(
+                text = story.summary,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Button(
+                onClick = onReadClick,
+                interactionSource = readInteraction,
+                shape = RoundedCornerShape(8.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ),
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .pressScale(readInteraction)
+            ) {
+                Text(
+                    text = if (isRead) "Volver a leer" else "Leer relato",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+
+            OutlinedButton(
+                onClick = onVideoClick,
+                interactionSource = videoInteraction,
+                shape = RoundedCornerShape(8.dp),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                modifier = Modifier.pressScale(videoInteraction)
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.PlayArrow,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = "Video",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun WeeklyStoryCard(
+private fun EditorialStoryRow(
     story: MissionStory,
     isRead: Boolean,
     isFeatured: Boolean,
     onClick: () -> Unit
 ) {
-    Card(
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
-        border = androidx.compose.foundation.BorderStroke(
-            width = if (isFeatured) 1.5.dp else 1.dp,
-            color = if (isFeatured) MaterialTheme.colorScheme.primary
-            else MaterialTheme.colorScheme.outline.copy(alpha = 0.45f)
-        ),
+    val thumbRes = storyPhotoRes(story.weekNumber)
+    val outlineColor = imageOutlineColor()
+
+    Row(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            // Week number badge
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(
-                        if (story.isThirteenthSabbath) MaterialTheme.colorScheme.secondaryContainer
-                        else MaterialTheme.colorScheme.primaryContainer
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = story.weekNumber.toString().padStart(2, '0'),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = if (story.isThirteenthSabbath) MaterialTheme.colorScheme.onSecondaryContainer
-                    else MaterialTheme.colorScheme.onPrimaryContainer
-                )
-            }
+        // Tabular week index
+        Text(
+            text = story.weekNumber.toString().padStart(2, '0'),
+            style = MaterialTheme.typography.labelLarge,
+            color = if (isFeatured || story.isThirteenthSabbath) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+            modifier = Modifier.width(24.dp)
+        )
 
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(3.dp)
-            ) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(3.dp)
+        ) {
+            Text(
+                text = story.title,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onBackground,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+
+            val meta = buildString {
+                append(story.dateLabel)
+                append(" · ")
+                append(story.country)
+                if (story.isThirteenthSabbath) {
+                    append(" · 13.º Sábado")
+                }
+            }
+            Text(
+                text = meta,
+                style = MaterialTheme.typography.labelMedium,
+                color = if (story.isThirteenthSabbath) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+
+            if (story.protagonist.isNotBlank()) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = "${story.flagEmoji} ${story.country} • ${story.dateLabel}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        text = "${story.protagonist} · ${story.estimatedMinutes} min",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                }
-
-                Text(
-                    text = story.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    if (story.protagonist.isNotBlank()) {
-                        Text(
-                            text = story.protagonist,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                    if (isRead) {
+                        Icon(
+                            imageVector = Icons.Filled.CheckCircle,
+                            contentDescription = "Leído",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(14.dp)
                         )
                     }
-                    if (story.isThirteenthSabbath) {
-                        Surface(
-                            color = MaterialTheme.colorScheme.secondaryContainer,
-                            shape = RoundedCornerShape(6.dp)
-                        ) {
-                            Text(
-                                text = "13.º Sábado",
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                            )
-                        }
-                    }
                 }
             }
+        }
 
-            if (isRead) {
-                Icon(
-                    imageVector = Icons.Outlined.CheckCircle,
-                    contentDescription = "Leído",
-                    tint = SuccessGreen,
-                    modifier = Modifier.size(22.dp)
-                )
-            }
+        if (thumbRes != null) {
+            Image(
+                painter = painterResource(id = thumbRes),
+                contentDescription = story.protagonist,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(56.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .border(1.dp, outlineColor, RoundedCornerShape(8.dp))
+            )
         }
     }
 }

@@ -4,14 +4,10 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Open book + globe sun emblem -->
     <path
-        android:fillColor="#E09F3E"
-        android:pathData="M54,28a12,12 0 1,0 0.01,0z" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,36c10,0 20,4 25,9v32c-5,-5 -15,-8 -25,-8V36z" />
     <path
-        android:fillColor="#FBF8F3"
-        android:pathData="M28,46c8,0 18,3 24,8v24c-6,-5 -16,-7 -24,-7V46z" />
-    <path
-        android:fillColor="#EFE8DC"
-        android:pathData="M80,46c-8,0 -18,3 -24,8v24c6,-5 16,-7 24,-7V46z" />
+        android:fillColor="#D9ECE3"
+        android:pathData="M80,36c-10,0 -20,4 -25,9v32c5,-5 15,-8 25,-8V36z" />
 </vector>

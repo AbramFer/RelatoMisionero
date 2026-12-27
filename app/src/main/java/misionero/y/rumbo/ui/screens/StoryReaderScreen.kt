@@ -4,9 +4,13 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.view.WindowManager
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,22 +26,18 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.PlayCircle
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.TextFields
-import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -45,7 +45,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -59,8 +58,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -68,21 +70,25 @@ import androidx.compose.ui.unit.sp
 import misionero.y.rumbo.data.UserPrefsState
 import misionero.y.rumbo.model.MissionStory
 import misionero.y.rumbo.model.ReaderTheme
-import misionero.y.rumbo.ui.theme.AmberAccent
-import misionero.y.rumbo.ui.theme.DarkBackground
+import misionero.y.rumbo.ui.components.imageOutlineColor
+import misionero.y.rumbo.ui.components.pressScale
+import misionero.y.rumbo.ui.components.storyPhotoRes
+import misionero.y.rumbo.ui.theme.DarkCanvas
+import misionero.y.rumbo.ui.theme.DarkDivider
 import misionero.y.rumbo.ui.theme.DarkInk
-import misionero.y.rumbo.ui.theme.DarkInkSecondary
-import misionero.y.rumbo.ui.theme.DarkSurface
-import misionero.y.rumbo.ui.theme.InkPrimary
-import misionero.y.rumbo.ui.theme.InkSecondary
-import misionero.y.rumbo.ui.theme.NavyPrimary
-import misionero.y.rumbo.ui.theme.SepiaBackground
+import misionero.y.rumbo.ui.theme.DarkInkMuted
+import misionero.y.rumbo.ui.theme.DarkSubtle
+import misionero.y.rumbo.ui.theme.ForestAccent
+import misionero.y.rumbo.ui.theme.ForestAccentLight
+import misionero.y.rumbo.ui.theme.LightCanvas
+import misionero.y.rumbo.ui.theme.LightDivider
+import misionero.y.rumbo.ui.theme.LightInk
+import misionero.y.rumbo.ui.theme.LightInkMuted
+import misionero.y.rumbo.ui.theme.LightSubtle
+import misionero.y.rumbo.ui.theme.SepiaCanvas
 import misionero.y.rumbo.ui.theme.SepiaInk
-import misionero.y.rumbo.ui.theme.SepiaInkSecondary
-import misionero.y.rumbo.ui.theme.SepiaSurface
-import misionero.y.rumbo.ui.theme.SuccessGreen
-import misionero.y.rumbo.ui.theme.WarmPaper
-import misionero.y.rumbo.ui.theme.WarmSurface
+import misionero.y.rumbo.ui.theme.SepiaInkMuted
+import misionero.y.rumbo.ui.theme.SepiaSubtle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -103,12 +109,12 @@ fun StoryReaderScreen(
     val scrollState = rememberScrollState()
     var showAppearanceSheet by remember { mutableStateOf(false) }
     val isRead = story.id in userPrefs.readStoryIds
+    val markInteraction = remember { MutableInteractionSource() }
 
     LaunchedEffect(story.id) {
         scrollState.scrollTo(0)
     }
 
-    // Keep screen on while reading at the church pulpit if enabled
     DisposableEffect(userPrefs.keepScreenOn) {
         val window = (context as? Activity)?.window
         if (userPrefs.keepScreenOn) {
@@ -121,88 +127,102 @@ fun StoryReaderScreen(
         }
     }
 
+    val isDarkReader = userPrefs.readerTheme == ReaderTheme.DARK
     val bgColor = when (userPrefs.readerTheme) {
-        ReaderTheme.LIGHT -> WarmPaper
-        ReaderTheme.SEPIA -> SepiaBackground
-        ReaderTheme.DARK -> DarkBackground
+        ReaderTheme.LIGHT -> LightCanvas
+        ReaderTheme.SEPIA -> SepiaCanvas
+        ReaderTheme.DARK -> DarkCanvas
     }
-    val cardColor = when (userPrefs.readerTheme) {
-        ReaderTheme.LIGHT -> WarmSurface
-        ReaderTheme.SEPIA -> SepiaSurface
-        ReaderTheme.DARK -> DarkSurface
+    val subtleColor = when (userPrefs.readerTheme) {
+        ReaderTheme.LIGHT -> LightSubtle
+        ReaderTheme.SEPIA -> SepiaSubtle
+        ReaderTheme.DARK -> DarkSubtle
     }
     val textColor = when (userPrefs.readerTheme) {
-        ReaderTheme.LIGHT -> InkPrimary
+        ReaderTheme.LIGHT -> LightInk
         ReaderTheme.SEPIA -> SepiaInk
         ReaderTheme.DARK -> DarkInk
     }
-    val secondaryTextColor = when (userPrefs.readerTheme) {
-        ReaderTheme.LIGHT -> InkSecondary
-        ReaderTheme.SEPIA -> SepiaInkSecondary
-        ReaderTheme.DARK -> DarkInkSecondary
+    val mutedColor = when (userPrefs.readerTheme) {
+        ReaderTheme.LIGHT -> LightInkMuted
+        ReaderTheme.SEPIA -> SepiaInkMuted
+        ReaderTheme.DARK -> DarkInkMuted
     }
-    val accentColor = when (userPrefs.readerTheme) {
-        ReaderTheme.DARK -> Color(0xFFE9AE67)
-        else -> AmberAccent
+    val dividerColor = when (userPrefs.readerTheme) {
+        ReaderTheme.LIGHT -> LightDivider
+        ReaderTheme.SEPIA -> SepiaInkMuted.copy(alpha = 0.22f)
+        ReaderTheme.DARK -> DarkDivider
     }
+    val accentColor = if (isDarkReader) ForestAccentLight else ForestAccent
+    val progress = if (scrollState.maxValue > 0) {
+        (scrollState.value.toFloat() / scrollState.maxValue.toFloat()).coerceIn(0f, 1f)
+    } else 0f
 
     Scaffold(
         containerColor = bgColor,
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = "Semana ${story.weekNumber} • ${story.dateLabel}",
-                        style = MaterialTheme.typography.titleSmall,
-                        color = secondaryTextColor
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                            contentDescription = "Volver",
-                            tint = textColor
+            Column {
+                TopAppBar(
+                    title = {
+                        Text(
+                            text = "Semana ${story.weekNumber} · ${story.dateLabel}",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = mutedColor
                         )
-                    }
-                },
-                actions = {
-                    IconButton(onClick = { showAppearanceSheet = true }) {
-                        Icon(
-                            imageVector = Icons.Outlined.TextFields,
-                            contentDescription = "Ajustes de lectura",
-                            tint = textColor
-                        )
-                    }
-                    IconButton(onClick = {
-                        val shareText = buildString {
-                            append("📖 Relato Misionero — ${story.dateLabel}\n")
-                            append("${story.flagEmoji} ${story.country}\n")
-                            append("«${story.title}»\n\n")
-                            if (story.summary.isNotBlank()) {
-                                append("${story.summary}\n\n")
-                            }
-                            if (story.videoUrl.isNotBlank()) {
-                                append("🎥 Video Mission Spotlight: ${story.videoUrl}\n")
-                            }
-                            append("\nCompartido desde la app Relato Misionero")
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                                contentDescription = "Volver",
+                                tint = textColor
+                            )
                         }
-                        val intent = Intent(Intent.ACTION_SEND).apply {
-                            type = "text/plain"
-                            putExtra(Intent.EXTRA_SUBJECT, story.title)
-                            putExtra(Intent.EXTRA_TEXT, shareText)
+                    },
+                    actions = {
+                        IconButton(onClick = { showAppearanceSheet = true }) {
+                            Icon(
+                                imageVector = Icons.Outlined.TextFields,
+                                contentDescription = "Ajustes de lectura",
+                                tint = textColor
+                            )
                         }
-                        context.startActivity(Intent.createChooser(intent, "Compartir relato"))
-                    }) {
-                        Icon(
-                            imageVector = Icons.Outlined.Share,
-                            contentDescription = "Compartir",
-                            tint = textColor
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = bgColor)
-            )
+                        IconButton(onClick = {
+                            val shareText = buildString {
+                                append("Relato Misionero — ${story.dateLabel} (${story.country})\n")
+                                append("«${story.title}»\n\n")
+                                if (story.summary.isNotBlank()) {
+                                    append("${story.summary}\n\n")
+                                }
+                                if (story.videoUrl.isNotBlank()) {
+                                    append("Video Mission Spotlight: ${story.videoUrl}\n")
+                                }
+                            }
+                            val intent = Intent(Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(Intent.EXTRA_SUBJECT, story.title)
+                                putExtra(Intent.EXTRA_TEXT, shareText)
+                            }
+                            context.startActivity(Intent.createChooser(intent, "Compartir relato"))
+                        }) {
+                            Icon(
+                                imageVector = Icons.Outlined.Share,
+                                contentDescription = "Compartir",
+                                tint = textColor
+                            )
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = bgColor)
+                )
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(2.dp),
+                    color = accentColor,
+                    trackColor = dividerColor
+                )
+            }
         }
     ) { innerPadding ->
         Column(
@@ -210,170 +230,132 @@ fun StoryReaderScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScroll(scrollState)
-                .padding(horizontal = 20.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(horizontal = 22.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            // Country & Sabbath badge
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = accentColor.copy(alpha = 0.16f)
-                ) {
-                    Text(
-                        text = "${story.flagEmoji}  ${story.country}",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = accentColor,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
-                    )
-                }
-                if (story.isThirteenthSabbath) {
-                    Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = NavyPrimary
-                    ) {
-                        Text(
-                            text = "13.º Sábado",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = Color.White,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                        )
-                    }
-                }
-            }
-
-            // Story Title
+            // Title leads directly
             Text(
                 text = story.title,
                 style = MaterialTheme.typography.headlineMedium,
                 color = textColor,
-                lineHeight = 34.sp
+                lineHeight = 33.sp
             )
 
-            // Protagonist & reading time
+            // Protagonist + portrait + metadata row
             Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                if (story.protagonist.isNotBlank()) {
-                    Text(
-                        text = "Protagonista: ${story.protagonist}",
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = secondaryTextColor
+                storyPhotoRes(story.weekNumber)?.let { photo ->
+                    Image(
+                        painter = painterResource(id = photo),
+                        contentDescription = story.protagonist,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(44.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .border(1.dp, imageOutlineColor(isDarkReader), RoundedCornerShape(8.dp))
                     )
                 }
-                Text(
-                    text = "•  ${story.estimatedMinutes} min de lectura",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = secondaryTextColor
-                )
-            }
-
-            // Video card if available
-            if (story.videoUrl.isNotBlank()) {
-                Card(
-                    shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = cardColor),
-                    border = BorderStroke(1.dp, accentColor.copy(alpha = 0.35f)),
-                    onClick = {
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(story.videoUrl)))
-                    }
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.PlayCircle,
-                            contentDescription = null,
-                            tint = accentColor,
-                            modifier = Modifier.size(32.dp)
-                        )
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "Video Mission Spotlight",
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = textColor
-                            )
-                            Text(
-                                text = "Ver video oficial de esta semana",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = secondaryTextColor
-                            )
-                        }
-                    }
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = buildString {
+                            if (story.protagonist.isNotBlank()) {
+                                append(story.protagonist)
+                                append(" · ")
+                            }
+                            append(story.country)
+                        },
+                        style = MaterialTheme.typography.titleSmall,
+                        color = textColor
+                    )
+                    Text(
+                        text = buildString {
+                            append("Sábado ${story.dateLabel} · ${story.estimatedMinutes} min de lectura")
+                            if (story.isThirteenthSabbath) append(" · 13.º Sábado")
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        color = mutedColor
+                    )
                 }
             }
 
-            HorizontalDivider(color = secondaryTextColor.copy(alpha = 0.2f))
+            // Inline video bar (clean, restrained)
+            if (story.videoUrl.isNotBlank()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(subtleColor)
+                        .clickable {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(story.videoUrl)))
+                        }
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.PlayArrow,
+                        contentDescription = null,
+                        tint = accentColor,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Text(
+                        text = "Ver video oficial de Mission Spotlight",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = textColor,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
 
-            // Story body paragraphs
+            HorizontalDivider(thickness = 0.5.dp, color = dividerColor)
+
+            // Long-form serif story paragraphs
             story.paragraphs.forEach { paragraph ->
                 Text(
                     text = paragraph,
                     fontFamily = FontFamily.Serif,
                     fontSize = userPrefs.fontSizeSp.sp,
-                    lineHeight = (userPrefs.fontSizeSp * 1.65f).sp,
+                    lineHeight = (userPrefs.fontSizeSp * 1.68f).sp,
                     color = textColor
                 )
             }
 
-            // Cápsula informativa
+            // Cápsula informativa on subtle surface
             if (story.fastFacts.isNotEmpty()) {
-                Card(
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = cardColor),
-                    border = BorderStroke(1.dp, secondaryTextColor.copy(alpha = 0.2f)),
-                    modifier = Modifier.fillMaxWidth()
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(subtleColor)
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
+                    Text(
+                        text = "Cápsula informativa",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = textColor
+                    )
+                    story.fastFacts.forEach { fact ->
                         Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.Top
                         ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Info,
-                                contentDescription = null,
-                                tint = accentColor,
-                                modifier = Modifier.size(20.dp)
+                            Text(
+                                text = "·",
+                                color = accentColor,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 18.sp
                             )
                             Text(
-                                text = "Cápsula informativa",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = textColor
+                                text = fact,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontSize = (userPrefs.fontSizeSp - 3f).coerceAtLeast(13f).sp,
+                                lineHeight = ((userPrefs.fontSizeSp - 3f).coerceAtLeast(13f) * 1.48f).sp,
+                                color = mutedColor
                             )
-                        }
-                        story.fastFacts.forEach { fact ->
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.Top
-                            ) {
-                                Text(
-                                    text = "•",
-                                    color = accentColor,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = (userPrefs.fontSizeSp - 2f).sp
-                                )
-                                Text(
-                                    text = fact,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontSize = (userPrefs.fontSizeSp - 2.5f).coerceAtLeast(13f).sp,
-                                    lineHeight = ((userPrefs.fontSizeSp - 2.5f).coerceAtLeast(13f) * 1.45f).sp,
-                                    color = secondaryTextColor
-                                )
-                            }
                         }
                     }
                 }
@@ -381,57 +363,55 @@ fun StoryReaderScreen(
 
             // Offering note
             if (story.offeringNote.isNotBlank()) {
-                Card(
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = accentColor.copy(alpha = 0.12f)
-                    ),
-                    modifier = Modifier.fillMaxWidth()
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Row(
-                        modifier = Modifier.padding(16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.Top
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.VolunteerActivism,
-                            contentDescription = null,
-                            tint = accentColor,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Text(
-                            text = story.offeringNote,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = textColor,
-                            lineHeight = 21.sp
-                        )
-                    }
+                    Text(
+                        text = "Ofrenda misionera",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = accentColor
+                    )
+                    Text(
+                        text = story.offeringNote,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = mutedColor,
+                        lineHeight = 21.sp
+                    )
                 }
             }
+
+            HorizontalDivider(thickness = 0.5.dp, color = dividerColor)
 
             // Mark as read button
             Button(
                 onClick = onToggleRead,
+                interactionSource = markInteraction,
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (isRead) SuccessGreen else NavyPrimary,
-                    contentColor = Color.White
+                    containerColor = if (isRead) subtleColor else accentColor,
+                    contentColor = if (isRead) textColor else Color.White
                 ),
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth()
+                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .pressScale(markInteraction)
             ) {
                 Icon(
-                    imageVector = if (isRead) Icons.Outlined.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
+                    imageVector = if (isRead) Icons.Filled.CheckCircle else Icons.Outlined.RadioButtonUnchecked,
                     contentDescription = null,
-                    modifier = Modifier.size(20.dp)
+                    tint = if (isRead) accentColor else Color.White,
+                    modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (isRead) "Relato marcado como leído" else "Marcar relato como leído",
-                    fontWeight = FontWeight.SemiBold
+                    text = if (isRead) "Marcado como leído" else "Marcar como leído",
+                    style = MaterialTheme.typography.labelLarge
                 )
             }
 
-            // Previous / Next week navigation
+            // Prev / Next navigation
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -439,7 +419,7 @@ fun StoryReaderScreen(
                 if (previousStory != null) {
                     OutlinedButton(
                         onClick = { onNavigateToStory(previousStory.id) },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(8.dp),
                         modifier = Modifier.weight(1f)
                     ) {
                         Icon(
@@ -448,16 +428,16 @@ fun StoryReaderScreen(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Sem. ${previousStory.weekNumber}")
+                        Text("Semana ${previousStory.weekNumber}")
                     }
                 }
                 if (nextStory != null) {
-                    FilledTonalButton(
+                    OutlinedButton(
                         onClick = { onNavigateToStory(nextStory.id) },
-                        shape = RoundedCornerShape(12.dp),
+                        shape = RoundedCornerShape(8.dp),
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Sem. ${nextStory.weekNumber}")
+                        Text("Semana ${nextStory.weekNumber}")
                         Spacer(modifier = Modifier.width(6.dp))
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.ArrowForward,
@@ -468,7 +448,7 @@ fun StoryReaderScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 
@@ -482,11 +462,9 @@ fun StoryReaderScreen(
             ) {
                 Text(
                     text = "Ajustes de lectura",
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
+                    style = MaterialTheme.typography.titleLarge
                 )
 
-                // Font size row
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -497,15 +475,20 @@ fun StoryReaderScreen(
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = onDecreaseFont) { Text("A-") }
-                        FilledTonalButton(onClick = onIncreaseFont) { Text("A+") }
+                        OutlinedButton(
+                            onClick = onDecreaseFont,
+                            shape = RoundedCornerShape(8.dp)
+                        ) { Text("A-") }
+                        OutlinedButton(
+                            onClick = onIncreaseFont,
+                            shape = RoundedCornerShape(8.dp)
+                        ) { Text("A+") }
                     }
                 }
 
-                // Theme selector
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Tema del lector",
+                        text = "Fondo del lector",
                         style = MaterialTheme.typography.bodyLarge
                     )
                     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
@@ -524,7 +507,6 @@ fun StoryReaderScreen(
                     }
                 }
 
-                // Keep screen on toggle
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
