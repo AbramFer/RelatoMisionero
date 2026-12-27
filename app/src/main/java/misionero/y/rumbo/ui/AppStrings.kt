@@ -1,0 +1,261 @@
+package misionero.y.rumbo.ui
+
+import misionero.y.rumbo.model.MissionEdition
+import misionero.y.rumbo.model.ReaderTheme
+
+enum class AppLanguage(val code: String, val shortLabel: String, val nativeName: String) {
+    ES("es", "ES", "Español"),
+    EN("en", "EN", "English"),
+    PT("pt", "PT", "Português");
+
+    companion object {
+        fun fromCode(code: String?): AppLanguage = when (code?.lowercase()?.take(2)) {
+            "en" -> EN
+            "pt" -> PT
+            else -> ES
+        }
+    }
+}
+
+data class AppStrings(
+    val appTitle: String,
+    val tabStories: String,
+    val tabVideos: String,
+    val tabMission: String,
+    val editionAdults: String,
+    val editionChildren: String,
+    val thisSabbathPrefix: String,
+    val sabbathPrefix: String,
+    val minShort: String,
+    val minRead: String,
+    val readStory: String,
+    val readAgain: String,
+    val videoButton: String,
+    val sabbathsOfQuarter: String,
+    val readProgress: (Int, Int) -> String,
+    val thirteenthSabbath: String,
+    val weekPrefix: String,
+    val videosTitle: String,
+    val videosSubtitle: String,
+    val videosDescription: (String) -> String,
+    val officialPortal: String,
+    val episodesBySabbath: String,
+    val missionFieldTitle: String,
+    val churches: String,
+    val companies: String,
+    val members: String,
+    val population: String,
+    val thirteenthProjectsTitle: String,
+    val quarterFocusTitle: String,
+    val languageSectionTitle: String,
+    val versionLabel: String,
+    val lastSyncedPrefix: String,
+    val offlineAvailable: String,
+    val privacyPolicy: String,
+    val watchSpotlightBanner: String,
+    val fastFactsTitle: String,
+    val offeringTitle: String,
+    val markedAsRead: String,
+    val markAsRead: String,
+    val readerSettingsTitle: String,
+    val fontSizeLabel: (Int) -> String,
+    val readerBackgroundLabel: String,
+    val themeLight: String,
+    val themeSepia: String,
+    val themeDark: String,
+    val keepScreenOnTitle: String,
+    val keepScreenOnSubtitle: String,
+    val shareChooserTitle: String,
+    val shareHeader: (String, String) -> String,
+    val shareVideoPrefix: String,
+    val syncSuccess: (Int) -> String,
+    val syncOfflineError: (String) -> String,
+    val loadError: String
+) {
+    fun editionLabel(edition: MissionEdition): String = when (edition) {
+        MissionEdition.ADULTS -> editionAdults
+        MissionEdition.CHILDREN -> editionChildren
+    }
+
+    fun themeLabel(theme: ReaderTheme): String = when (theme) {
+        ReaderTheme.LIGHT -> themeLight
+        ReaderTheme.SEPIA -> themeSepia
+        ReaderTheme.DARK -> themeDark
+    }
+
+    companion object {
+        fun forLanguage(code: String): AppStrings = when (AppLanguage.fromCode(code)) {
+            AppLanguage.EN -> English
+            AppLanguage.PT -> Portuguese
+            AppLanguage.ES -> Spanish
+        }
+
+        val Spanish = AppStrings(
+            appTitle = "Relato Misionero",
+            tabStories = "Relatos",
+            tabVideos = "Videos",
+            tabMission = "Misión",
+            editionAdults = "Adultos",
+            editionChildren = "Infantil",
+            thisSabbathPrefix = "Este sábado,",
+            sabbathPrefix = "Sábado",
+            minShort = "min",
+            minRead = "min de lectura",
+            readStory = "Leer relato",
+            readAgain = "Volver a leer",
+            videoButton = "Video",
+            sabbathsOfQuarter = "Sábados del trimestre",
+            readProgress = { r, t -> "$r de $t leídos" },
+            thirteenthSabbath = "13.º Sábado",
+            weekPrefix = "Semana",
+            videosTitle = "Videos Semanales",
+            videosSubtitle = "Mission Spotlight · Adventist Mission",
+            videosDescription = { div -> "Videos semanales oficiales de la $div para proyectar en la Escuela Sabática o compartir con la clase." },
+            officialPortal = "Portal oficial",
+            episodesBySabbath = "Episodios por sábado",
+            missionFieldTitle = "Campo Misionero",
+            churches = "Iglesias",
+            companies = "Congregaciones",
+            members = "Miembros",
+            population = "Población",
+            thirteenthProjectsTitle = "Proyectos del 13.º Sábado",
+            quarterFocusTitle = "Enfoque del trimestre",
+            languageSectionTitle = "Idioma / Language",
+            versionLabel = "Relato Misionero · Versión 16.0",
+            lastSyncedPrefix = "Última sincronización:",
+            offlineAvailable = "Contenido disponible sin conexión",
+            privacyPolicy = "Política de privacidad",
+            watchSpotlightBanner = "Ver video oficial de Mission Spotlight",
+            fastFactsTitle = "Cápsula informativa",
+            offeringTitle = "Ofrenda misionera",
+            markedAsRead = "Marcado como leído",
+            markAsRead = "Marcar como leído",
+            readerSettingsTitle = "Ajustes de lectura",
+            fontSizeLabel = { pt -> "Tamaño de letra ($pt pt)" },
+            readerBackgroundLabel = "Fondo del lector",
+            themeLight = "Claro",
+            themeSepia = "Sepia",
+            themeDark = "Oscuro",
+            keepScreenOnTitle = "Mantener pantalla encendida",
+            keepScreenOnSubtitle = "Evita que se bloquee mientras lees en la iglesia",
+            shareChooserTitle = "Compartir relato",
+            shareHeader = { d, c -> "Relato Misionero — $d ($c)" },
+            shareVideoPrefix = "Video Mission Spotlight:",
+            syncSuccess = { n -> "Contenido actualizado ($n trimestre)" },
+            syncOfflineError = { msg -> "Sin conexión: usando contenido guardado ($msg)" },
+            loadError = "No se pudo cargar el contenido del trimestre"
+        )
+
+        val English = AppStrings(
+            appTitle = "Mission Story",
+            tabStories = "Stories",
+            tabVideos = "Videos",
+            tabMission = "Mission",
+            editionAdults = "Adults",
+            editionChildren = "Children",
+            thisSabbathPrefix = "This Sabbath,",
+            sabbathPrefix = "Sabbath,",
+            minShort = "min",
+            minRead = "min read",
+            readStory = "Read story",
+            readAgain = "Read again",
+            videoButton = "Video",
+            sabbathsOfQuarter = "Weekly Sabbaths",
+            readProgress = { r, t -> "$r of $t read" },
+            thirteenthSabbath = "13th Sabbath",
+            weekPrefix = "Week",
+            videosTitle = "Weekly Videos",
+            videosSubtitle = "Mission Spotlight · Adventist Mission",
+            videosDescription = { div -> "Official weekly videos from the $div to play in Sabbath School or share with your class." },
+            officialPortal = "Official portal",
+            episodesBySabbath = "Episodes by Sabbath",
+            missionFieldTitle = "Mission Field",
+            churches = "Churches",
+            companies = "Companies",
+            members = "Members",
+            population = "Population",
+            thirteenthProjectsTitle = "13th Sabbath Projects",
+            quarterFocusTitle = "Quarter Focus",
+            languageSectionTitle = "Language / Idioma",
+            versionLabel = "Mission Story · Version 16.0",
+            lastSyncedPrefix = "Last synced:",
+            offlineAvailable = "Available offline",
+            privacyPolicy = "Privacy Policy",
+            watchSpotlightBanner = "Watch official Mission Spotlight video",
+            fastFactsTitle = "Fast Facts",
+            offeringTitle = "Mission Offering",
+            markedAsRead = "Marked as read",
+            markAsRead = "Mark as read",
+            readerSettingsTitle = "Reading Settings",
+            fontSizeLabel = { pt -> "Font size ($pt pt)" },
+            readerBackgroundLabel = "Reader theme",
+            themeLight = "Light",
+            themeSepia = "Sepia",
+            themeDark = "Dark",
+            keepScreenOnTitle = "Keep screen awake",
+            keepScreenOnSubtitle = "Prevents screen lock while reading at church",
+            shareChooserTitle = "Share story",
+            shareHeader = { d, c -> "Mission Story — $d ($c)" },
+            shareVideoPrefix = "Mission Spotlight Video:",
+            syncSuccess = { n -> "Content updated ($n quarter)" },
+            syncOfflineError = { msg -> "Offline: using saved content ($msg)" },
+            loadError = "Unable to load quarterly content"
+        )
+
+        val Portuguese = AppStrings(
+            appTitle = "Informativo Mundial",
+            tabStories = "Relatos",
+            tabVideos = "Vídeos",
+            tabMission = "Missão",
+            editionAdults = "Adultos",
+            editionChildren = "Infantil",
+            thisSabbathPrefix = "Neste sábado,",
+            sabbathPrefix = "Sábado,",
+            minShort = "min",
+            minRead = "min de leitura",
+            readStory = "Ler relato",
+            readAgain = "Ler novamente",
+            videoButton = "Vídeo",
+            sabbathsOfQuarter = "Sábados do trimestre",
+            readProgress = { r, t -> "$r de $t lidos" },
+            thirteenthSabbath = "13.º Sábado",
+            weekPrefix = "Semana",
+            videosTitle = "Vídeos Semanais",
+            videosSubtitle = "Mission Spotlight · Adventist Mission",
+            videosDescription = { div -> "Vídeos semanais oficiais da $div para exibir na Escola Sabatina ou compartilhar com sua classe." },
+            officialPortal = "Portal oficial",
+            episodesBySabbath = "Episódios por sábado",
+            missionFieldTitle = "Campo Missionário",
+            churches = "Igrejas",
+            companies = "Grupos",
+            members = "Membros",
+            population = "População",
+            thirteenthProjectsTitle = "Projetos do 13.º Sábado",
+            quarterFocusTitle = "Foco do trimestre",
+            languageSectionTitle = "Idioma / Language",
+            versionLabel = "Informativo Mundial · Versão 16.0",
+            lastSyncedPrefix = "Última sincronização:",
+            offlineAvailable = "Conteúdo disponível offline",
+            privacyPolicy = "Política de privacidade",
+            watchSpotlightBanner = "Assistir vídeo oficial do Mission Spotlight",
+            fastFactsTitle = "Cápsula informativa",
+            offeringTitle = "Oferta missionária",
+            markedAsRead = "Marcado como lido",
+            markAsRead = "Marcar como lido",
+            readerSettingsTitle = "Ajustes de leitura",
+            fontSizeLabel = { pt -> "Tamanho da fonte ($pt pt)" },
+            readerBackgroundLabel = "Tema do leitor",
+            themeLight = "Claro",
+            themeSepia = "Sépia",
+            themeDark = "Escuro",
+            keepScreenOnTitle = "Manter tela ligada",
+            keepScreenOnSubtitle = "Evita o bloqueio da tela durante a leitura na igreja",
+            shareChooserTitle = "Compartilhar relato",
+            shareHeader = { d, c -> "Informativo Mundial — $d ($c)" },
+            shareVideoPrefix = "Vídeo Mission Spotlight:",
+            syncSuccess = { n -> "Conteúdo atualizado ($n trimestre)" },
+            syncOfflineError = { msg -> "Sem conexão: usando conteúdo salvo ($msg)" },
+            loadError = "Não foi possível carregar o conteúdo do trimestre"
+        )
+    }
+}

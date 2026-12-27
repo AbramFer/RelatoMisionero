@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updatedAt": "2026-12-27",
   "defaultLanguage": "es",
   "supportedLanguages": ["es", "en", "pt"],
@@ -12,7 +12,9 @@
       "subtitle": "Fiel a toda costa",
       "division": "División Africana Centro-Occidental",
       "languages": {
-        "es": "content/es/2027-q1.json"
+        "es": "content/es/2027-q1.json",
+        "en": "content/en/2027-q1.json",
+        "pt": "content/pt/2027-q1.json"
       }
     }
   ]

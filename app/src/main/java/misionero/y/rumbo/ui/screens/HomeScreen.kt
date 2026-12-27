@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -30,6 +29,8 @@ import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -41,10 +42,14 @@ import androidx.compose.material3.TabRow
 import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -57,6 +62,8 @@ import androidx.compose.ui.unit.dp
 import misionero.y.rumbo.data.UserPrefsState
 import misionero.y.rumbo.model.MissionEdition
 import misionero.y.rumbo.model.MissionStory
+import misionero.y.rumbo.ui.AppLanguage
+import misionero.y.rumbo.ui.AppStrings
 import misionero.y.rumbo.ui.HomeUiState
 import misionero.y.rumbo.ui.components.imageOutlineColor
 import misionero.y.rumbo.ui.components.pressScale
@@ -68,13 +75,17 @@ import misionero.y.rumbo.ui.components.storyPhotoRes
 fun HomeScreen(
     uiState: HomeUiState,
     userPrefs: UserPrefsState,
+    strings: AppStrings,
     featuredStory: Pair<MissionStory, Boolean>?,
     onSelectEdition: (MissionEdition) -> Unit,
+    onSelectLanguage: (String) -> Unit,
     onStoryClick: (String) -> Unit,
     onSyncClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    var showLangMenu by remember { mutableStateOf(false) }
+    val currentLang = AppLanguage.fromCode(userPrefs.selectedLanguage)
 
     Column(
         modifier = modifier
@@ -85,7 +96,7 @@ fun HomeScreen(
             title = {
                 Column {
                     Text(
-                        text = "Relato Misionero",
+                        text = strings.appTitle,
                         style = MaterialTheme.typography.titleLarge
                     )
                     uiState.quarter?.let { q ->
@@ -100,6 +111,38 @@ fun HomeScreen(
                 }
             },
             actions = {
+                Box {
+                    TextButton(
+                        onClick = { showLangMenu = true },
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                    ) {
+                        Text(
+                            text = currentLang.shortLabel,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    DropdownMenu(
+                        expanded = showLangMenu,
+                        onDismissRequest = { showLangMenu = false }
+                    ) {
+                        AppLanguage.entries.forEach { lang ->
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        text = "${lang.shortLabel} · ${lang.nativeName}",
+                                        fontWeight = if (lang == currentLang) FontWeight.Bold else FontWeight.Normal
+                                    )
+                                },
+                                onClick = {
+                                    showLangMenu = false
+                                    onSelectLanguage(lang.code)
+                                }
+                            )
+                        }
+                    }
+                }
+
                 IconButton(onClick = onSyncClick, enabled = !uiState.isSyncing) {
                     if (uiState.isSyncing) {
                         CircularProgressIndicator(
@@ -109,7 +152,7 @@ fun HomeScreen(
                     } else {
                         Icon(
                             imageVector = Icons.Outlined.CloudSync,
-                            contentDescription = "Sincronizar trimestre",
+                            contentDescription = "Sync",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -120,7 +163,6 @@ fun HomeScreen(
             )
         )
 
-        // Clean native underline tabs (Adultos | Infantil)
         val selectedIndex = MissionEdition.entries.indexOf(userPrefs.selectedEdition)
         TabRow(
             selectedTabIndex = selectedIndex,
@@ -146,7 +188,7 @@ fun HomeScreen(
                     onClick = { onSelectEdition(edition) },
                     text = {
                         Text(
-                            text = edition.labelEs,
+                            text = strings.editionLabel(edition),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                             color = if (isSelected) MaterialTheme.colorScheme.onBackground
@@ -186,13 +228,13 @@ fun HomeScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(bottom = 24.dp)
                 ) {
-                    // Editorial photographic lead feature (no gradient card, no eyebrow pill)
                     featuredStory?.let { (story, isToday) ->
                         item(key = "featured") {
                             EditorialFeaturedStory(
                                 story = story,
                                 isToday = isToday,
                                 isRead = story.id in userPrefs.readStoryIds,
+                                strings = strings,
                                 onReadClick = { onStoryClick(story.id) },
                                 onVideoClick = {
                                     val url = story.videoUrl.ifBlank { quarter.videoPlaylistUrl }
@@ -204,7 +246,6 @@ fun HomeScreen(
                         }
                     }
 
-                    // Structural divider + section title
                     item(key = "section_header") {
                         Column(
                             modifier = Modifier
@@ -223,12 +264,12 @@ fun HomeScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "Sábados del trimestre",
+                                    text = strings.sabbathsOfQuarter,
                                     style = MaterialTheme.typography.titleMedium,
                                     color = MaterialTheme.colorScheme.onBackground
                                 )
                                 Text(
-                                    text = "$readCount de ${stories.size} leídos",
+                                    text = strings.readProgress(readCount, stories.size),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -236,12 +277,12 @@ fun HomeScreen(
                         }
                     }
 
-                    // Clean hairline editorial list (no repetitive boxed cards)
                     itemsIndexed(stories, key = { _, s -> s.id }) { index, story ->
                         EditorialStoryRow(
                             story = story,
                             isRead = story.id in userPrefs.readStoryIds,
                             isFeatured = featuredStory?.first?.id == story.id,
+                            strings = strings,
                             onClick = { onStoryClick(story.id) }
                         )
                         if (index < stories.lastIndex) {
@@ -263,6 +304,7 @@ private fun EditorialFeaturedStory(
     story: MissionStory,
     isToday: Boolean,
     isRead: Boolean,
+    strings: AppStrings,
     onReadClick: () -> Unit,
     onVideoClick: () -> Unit
 ) {
@@ -276,7 +318,6 @@ private fun EditorialFeaturedStory(
             .padding(horizontal = 20.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Real official cover photography with 1px neutral image outline
         Image(
             painter = painterResource(id = quarterCoverRes()),
             contentDescription = story.title,
@@ -289,20 +330,19 @@ private fun EditorialFeaturedStory(
                 .clickable(onClick = onReadClick)
         )
 
-        // Headline leads directly — no floating pill or eyebrow above it
         Text(
             text = story.title,
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onBackground
         )
 
-        // Clean typographic metadata line with tabular numbers
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
-                text = if (isToday) "Este sábado, ${story.dateLabel}" else "Sábado ${story.dateLabel}",
+                text = if (isToday) "${strings.thisSabbathPrefix} ${story.dateLabel}"
+                else "${strings.sabbathPrefix} ${story.dateLabel}",
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary
             )
@@ -312,7 +352,7 @@ private fun EditorialFeaturedStory(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                text = "${story.country} · ${story.estimatedMinutes} min",
+                text = "${story.country} · ${story.estimatedMinutes} ${strings.minShort}",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -321,7 +361,7 @@ private fun EditorialFeaturedStory(
             if (isRead) {
                 Icon(
                     imageVector = Icons.Filled.CheckCircle,
-                    contentDescription = "Leído",
+                    contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(16.dp)
                 )
@@ -358,7 +398,7 @@ private fun EditorialFeaturedStory(
                     .pressScale(readInteraction)
             ) {
                 Text(
-                    text = if (isRead) "Volver a leer" else "Leer relato",
+                    text = if (isRead) strings.readAgain else strings.readStory,
                     style = MaterialTheme.typography.labelLarge
                 )
             }
@@ -377,7 +417,7 @@ private fun EditorialFeaturedStory(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "Video",
+                    text = strings.videoButton,
                     style = MaterialTheme.typography.labelLarge
                 )
             }
@@ -390,6 +430,7 @@ private fun EditorialStoryRow(
     story: MissionStory,
     isRead: Boolean,
     isFeatured: Boolean,
+    strings: AppStrings,
     onClick: () -> Unit
 ) {
     val thumbRes = storyPhotoRes(story.weekNumber)
@@ -403,7 +444,6 @@ private fun EditorialStoryRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Tabular week index
         Text(
             text = story.weekNumber.toString().padStart(2, '0'),
             style = MaterialTheme.typography.labelLarge,
@@ -432,7 +472,8 @@ private fun EditorialStoryRow(
                 append(" · ")
                 append(story.country)
                 if (story.isThirteenthSabbath) {
-                    append(" · 13.º Sábado")
+                    append(" · ")
+                    append(strings.thirteenthSabbath)
                 }
             }
             Text(
@@ -453,14 +494,14 @@ private fun EditorialStoryRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = "${story.protagonist} · ${story.estimatedMinutes} min",
+                        text = "${story.protagonist} · ${story.estimatedMinutes} ${strings.minShort}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     if (isRead) {
                         Icon(
                             imageVector = Icons.Filled.CheckCircle,
-                            contentDescription = "Leído",
+                            contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(14.dp)
                         )

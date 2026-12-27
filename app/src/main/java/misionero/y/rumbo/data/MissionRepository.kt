@@ -21,7 +21,7 @@ import java.net.URL
  */
 object RemoteContentConfig {
     const val REMOTE_BASE_URL: String = "https://abramfer.github.io/RelatoMisionero"
-    const val PRIVACY_POLICY_URL: String = "https://abramfer.github.io/RelatoMisionero/privacy.html"
+    const val PRIVACY_POLICY_URL: String = "https://abramfer.github.io/relato-misionero/privacidad.html"
 }
 
 sealed class SyncResult {

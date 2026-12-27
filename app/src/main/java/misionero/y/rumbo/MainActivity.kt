@@ -1,10 +1,15 @@
 package misionero.y.rumbo
 
+import android.app.Activity
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.platform.LocalContext
+import misionero.y.rumbo.ads.AdManager
+import misionero.y.rumbo.ads.AdaptiveBannerAd
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
@@ -37,6 +42,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import misionero.y.rumbo.ui.AppStrings
 import misionero.y.rumbo.ui.MissionViewModel
 import misionero.y.rumbo.ui.screens.HomeScreen
 import misionero.y.rumbo.ui.screens.MissionInfoScreen
@@ -58,28 +64,30 @@ class MainActivity : ComponentActivity() {
 
 private enum class MainTab(
     val route: String,
-    val label: String,
     val unselectedIcon: ImageVector,
     val selectedIcon: ImageVector
 ) {
     STORIES(
         route = "home",
-        label = "Relatos",
         unselectedIcon = Icons.AutoMirrored.Outlined.MenuBook,
         selectedIcon = Icons.AutoMirrored.Filled.MenuBook
     ),
     VIDEOS(
         route = "videos",
-        label = "Videos",
         unselectedIcon = Icons.Outlined.PlayCircle,
         selectedIcon = Icons.Filled.PlayCircle
     ),
     MISSION(
         route = "mission",
-        label = "Misión",
         unselectedIcon = Icons.Outlined.Public,
         selectedIcon = Icons.Filled.Public
-    )
+    );
+
+    fun label(strings: AppStrings): String = when (this) {
+        STORIES -> strings.tabStories
+        VIDEOS -> strings.tabVideos
+        MISSION -> strings.tabMission
+    }
 }
 
 @Composable
@@ -87,10 +95,18 @@ fun RelatoMisioneroApp(viewModel: MissionViewModel = viewModel()) {
     val navController = rememberNavController()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val userPrefs by viewModel.userPrefs.collectAsStateWithLifecycle()
+    val strings = remember(userPrefs.selectedLanguage) {
+        AppStrings.forLanguage(userPrefs.selectedLanguage)
+    }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val showBottomBar = MainTab.entries.any { it.route == currentRoute }
     val snackbarHostState = remember { SnackbarHostState() }
+    val activity = LocalContext.current as? Activity
+
+    LaunchedEffect(showBottomBar) {
+        AdManager.isReadingStory = !showBottomBar
+    }
 
     LaunchedEffect(uiState.syncMessage) {
         val msg = uiState.syncMessage ?: return@LaunchedEffect
@@ -102,7 +118,12 @@ fun RelatoMisioneroApp(viewModel: MissionViewModel = viewModel()) {
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             if (showBottomBar) {
-                androidx.compose.foundation.layout.Column {
+                Column {
+                    HorizontalDivider(
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.outline
+                    )
+                    AdaptiveBannerAd()
                     HorizontalDivider(
                         thickness = 0.5.dp,
                         color = MaterialTheme.colorScheme.outline
@@ -113,6 +134,7 @@ fun RelatoMisioneroApp(viewModel: MissionViewModel = viewModel()) {
                     ) {
                         MainTab.entries.forEach { tab ->
                             val selected = currentRoute == tab.route
+                            val tabLabel = tab.label(strings)
                             NavigationBarItem(
                                 selected = selected,
                                 onClick = {
@@ -127,12 +149,12 @@ fun RelatoMisioneroApp(viewModel: MissionViewModel = viewModel()) {
                                 icon = {
                                     Icon(
                                         imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                                        contentDescription = tab.label
+                                        contentDescription = tabLabel
                                     )
                                 },
                                 label = {
                                     Text(
-                                        text = tab.label,
+                                        text = tabLabel,
                                         style = MaterialTheme.typography.labelMedium
                                     )
                                 },
@@ -160,8 +182,10 @@ fun RelatoMisioneroApp(viewModel: MissionViewModel = viewModel()) {
                 HomeScreen(
                     uiState = uiState,
                     userPrefs = userPrefs,
+                    strings = strings,
                     featuredStory = featured,
                     onSelectEdition = viewModel::selectEdition,
+                    onSelectLanguage = viewModel::selectLanguage,
                     onStoryClick = { storyId ->
                         navController.navigate("story/$storyId")
                     },
@@ -173,6 +197,7 @@ fun RelatoMisioneroApp(viewModel: MissionViewModel = viewModel()) {
             composable(MainTab.VIDEOS.route) {
                 VideosScreen(
                     quarter = uiState.quarter,
+                    strings = strings,
                     modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
                 )
             }
@@ -181,6 +206,8 @@ fun RelatoMisioneroApp(viewModel: MissionViewModel = viewModel()) {
                 MissionInfoScreen(
                     quarter = uiState.quarter,
                     userPrefs = userPrefs,
+                    strings = strings,
+                    onSelectLanguage = viewModel::selectLanguage,
                     modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
                 )
             }
@@ -202,7 +229,11 @@ fun RelatoMisioneroApp(viewModel: MissionViewModel = viewModel()) {
                         previousStory = prev,
                         nextStory = next,
                         userPrefs = userPrefs,
-                        onBack = { navController.popBackStack() },
+                        strings = strings,
+                        onBack = {
+                            navController.popBackStack()
+                            AdManager.onStoryClosed(activity)
+                        },
                         onNavigateToStory = { targetId ->
                             navController.navigate("story/$targetId") {
                                 popUpTo(MainTab.STORIES.route)

@@ -20,6 +20,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -33,6 +36,8 @@ import androidx.compose.ui.unit.dp
 import misionero.y.rumbo.data.RemoteContentConfig
 import misionero.y.rumbo.data.UserPrefsState
 import misionero.y.rumbo.model.QuarterData
+import misionero.y.rumbo.ui.AppLanguage
+import misionero.y.rumbo.ui.AppStrings
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -41,10 +46,15 @@ import java.util.Locale
 fun MissionInfoScreen(
     quarter: QuarterData?,
     userPrefs: UserPrefsState,
+    strings: AppStrings,
+    onSelectLanguage: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val numberFmt = remember { NumberFormat.getIntegerInstance(Locale.forLanguageTag("es")) }
+    val numberFmt = remember(userPrefs.selectedLanguage) {
+        NumberFormat.getIntegerInstance(Locale.forLanguageTag(userPrefs.selectedLanguage))
+    }
+    val currentLang = AppLanguage.fromCode(userPrefs.selectedLanguage)
 
     Column(
         modifier = modifier
@@ -55,7 +65,7 @@ fun MissionInfoScreen(
             title = {
                 Column {
                     Text(
-                        text = "Campo Misionero",
+                        text = strings.missionFieldTitle,
                         style = MaterialTheme.typography.titleLarge
                     )
                     quarter?.let {
@@ -102,7 +112,6 @@ fun MissionInfoScreen(
                 }
             }
 
-            // Tabular stats block on subtle neutral surface
             quarter.divisionStats?.let { stats ->
                 item(key = "stats") {
                     Column(
@@ -116,12 +125,12 @@ fun MissionInfoScreen(
                     ) {
                         Row(modifier = Modifier.fillMaxWidth()) {
                             MetricColumn(
-                                label = "Iglesias",
+                                label = strings.churches,
                                 value = numberFmt.format(stats.churches),
                                 modifier = Modifier.weight(1f)
                             )
                             MetricColumn(
-                                label = "Congregaciones",
+                                label = strings.companies,
                                 value = numberFmt.format(stats.companies),
                                 modifier = Modifier.weight(1f)
                             )
@@ -132,12 +141,12 @@ fun MissionInfoScreen(
                         )
                         Row(modifier = Modifier.fillMaxWidth()) {
                             MetricColumn(
-                                label = "Miembros",
+                                label = strings.members,
                                 value = numberFmt.format(stats.members),
                                 modifier = Modifier.weight(1f)
                             )
                             MetricColumn(
-                                label = "Población",
+                                label = strings.population,
                                 value = numberFmt.format(stats.population),
                                 modifier = Modifier.weight(1f)
                             )
@@ -154,7 +163,7 @@ fun MissionInfoScreen(
                         color = MaterialTheme.colorScheme.surfaceVariant
                     )
                     Text(
-                        text = "Proyectos del 13.º Sábado",
+                        text = strings.thirteenthProjectsTitle,
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 8.dp)
@@ -214,7 +223,7 @@ fun MissionInfoScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
-                                text = "Enfoque del trimestre",
+                                text = strings.quarterFocusTitle,
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onBackground
                             )
@@ -228,7 +237,45 @@ fun MissionInfoScreen(
                 }
             }
 
-            // Clean footer with version, offline status & privacy policy
+            // Language switcher (ES / EN / PT)
+            item(key = "language_selector") {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    HorizontalDivider(
+                        thickness = 8.dp,
+                        color = MaterialTheme.colorScheme.surfaceVariant
+                    )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp, vertical = 20.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Text(
+                            text = strings.languageSectionTitle,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                            AppLanguage.entries.forEachIndexed { idx, lang ->
+                                SegmentedButton(
+                                    selected = currentLang == lang,
+                                    onClick = { onSelectLanguage(lang.code) },
+                                    shape = SegmentedButtonDefaults.itemShape(
+                                        index = idx,
+                                        count = AppLanguage.entries.size
+                                    )
+                                ) {
+                                    Text(
+                                        text = lang.nativeName,
+                                        style = MaterialTheme.typography.labelLarge
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
             item(key = "footer") {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     HorizontalDivider(
@@ -242,21 +289,21 @@ fun MissionInfoScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = "Relato Misionero · Versión 16.0",
+                            text = strings.versionLabel,
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onBackground
                         )
                         Text(
                             text = if (userPrefs.lastSyncedAt.isNotBlank()) {
-                                "Última sincronización: ${userPrefs.lastSyncedAt}"
+                                "${strings.lastSyncedPrefix} ${userPrefs.lastSyncedAt}"
                             } else {
-                                "Contenido disponible sin conexión"
+                                strings.offlineAvailable
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
-                            text = "Política de privacidad",
+                            text = strings.privacyPolicy,
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier

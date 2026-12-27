@@ -48,6 +48,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import misionero.y.rumbo.model.QuarterData
+import misionero.y.rumbo.ui.AppStrings
 import misionero.y.rumbo.ui.components.imageOutlineColor
 import misionero.y.rumbo.ui.components.pressScale
 import misionero.y.rumbo.ui.components.quarterCoverRes
@@ -60,6 +61,7 @@ private const val MISSION_SPOTLIGHT_YOUTUBE_URL =
 @Composable
 fun VideosScreen(
     quarter: QuarterData?,
+    strings: AppStrings,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -76,11 +78,11 @@ fun VideosScreen(
             title = {
                 Column {
                     Text(
-                        text = "Videos Semanales",
+                        text = strings.videosTitle,
                         style = MaterialTheme.typography.titleLarge
                     )
                     Text(
-                        text = "Mission Spotlight · Adventist Mission",
+                        text = strings.videosSubtitle,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -99,7 +101,6 @@ fun VideosScreen(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(bottom = 24.dp)
         ) {
-            // Featured official video hub
             item(key = "spotlight_lead") {
                 Column(
                     modifier = Modifier
@@ -141,7 +142,7 @@ fun VideosScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.PlayArrow,
-                                contentDescription = "Reproducir",
+                                contentDescription = strings.videoButton,
                                 tint = Color(0xFF101214),
                                 modifier = Modifier
                                     .size(30.dp)
@@ -157,7 +158,7 @@ fun VideosScreen(
                     )
 
                     Text(
-                        text = "Videos semanales oficiales de la ${quarter.division} para proyectar en la Escuela Sabática o compartir con la clase.",
+                        text = strings.videosDescription(quarter.division),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -183,7 +184,7 @@ fun VideosScreen(
                                 .weight(1f)
                                 .pressScale(officialInteraction)
                         ) {
-                            Text("Portal oficial", style = MaterialTheme.typography.labelLarge)
+                            Text(strings.officialPortal, style = MaterialTheme.typography.labelLarge)
                         }
 
                         OutlinedButton(
@@ -215,7 +216,7 @@ fun VideosScreen(
                         color = MaterialTheme.colorScheme.surfaceVariant
                     )
                     Text(
-                        text = "Episodios por sábado",
+                        text = strings.episodesBySabbath,
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 10.dp)
@@ -261,7 +262,7 @@ fun VideosScreen(
                         }
                         Icon(
                             imageVector = Icons.Outlined.PlayArrow,
-                            contentDescription = "Ver video",
+                            contentDescription = strings.videoButton,
                             tint = if (thumbRes != null) Color.White else MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(22.dp)
                         )

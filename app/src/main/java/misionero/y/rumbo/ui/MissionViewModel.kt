@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import misionero.y.rumbo.data.MissionRepository
@@ -46,18 +47,22 @@ class MissionViewModel(application: Application) : AndroidViewModel(application)
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
     init {
-        loadContent()
+        viewModelScope.launch {
+            val savedLang = preferences.state.first().selectedLanguage
+            loadContent(languageOverride = savedLang)
+        }
     }
 
-    fun loadContent(quarterId: String? = null) {
+    fun loadContent(quarterId: String? = null, languageOverride: String? = null) {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
+            val lang = languageOverride ?: userPrefs.value.selectedLanguage
+            val strings = AppStrings.forLanguage(lang)
             try {
                 val manifest = repository.loadManifest()
                 val targetQuarterId = quarterId
                     ?: manifest.quarters.firstOrNull()?.quarterId
                     ?: "2027-q1"
-                val lang = userPrefs.value.selectedLanguage
                 val quarter = repository.loadQuarter(targetQuarterId, lang)
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
@@ -68,36 +73,48 @@ class MissionViewModel(application: Application) : AndroidViewModel(application)
             } catch (e: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
-                    error = e.message ?: "No se pudo cargar el contenido del trimestre"
+                    error = e.message ?: strings.loadError
                 )
             }
+        }
+    }
+
+    fun selectLanguage(languageCode: String) {
+        viewModelScope.launch {
+            preferences.setSelectedLanguage(languageCode)
+            loadContent(
+                quarterId = _uiState.value.quarter?.quarterId,
+                languageOverride = languageCode
+            )
         }
     }
 
     fun syncRemote() {
         if (_uiState.value.isSyncing) return
         viewModelScope.launch {
+            val lang = userPrefs.value.selectedLanguage
+            val strings = AppStrings.forLanguage(lang)
             _uiState.value = _uiState.value.copy(isSyncing = true, syncMessage = null)
-            when (val result = repository.syncFromRemote(userPrefs.value.selectedLanguage)) {
+            when (val result = repository.syncFromRemote(lang)) {
                 is SyncResult.Success -> {
                     val now = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault()).format(Date())
                     preferences.setLastSyncedAt(now)
-                    loadContent(_uiState.value.quarter?.quarterId)
+                    loadContent(_uiState.value.quarter?.quarterId, lang)
                     _uiState.value = _uiState.value.copy(
                         isSyncing = false,
-                        syncMessage = "Contenido actualizado (${result.updatedQuarters} trimestre)"
+                        syncMessage = strings.syncSuccess(result.updatedQuarters)
                     )
                 }
                 is SyncResult.NotConfigured -> {
                     _uiState.value = _uiState.value.copy(
                         isSyncing = false,
-                        syncMessage = "Modo offline activo. Configura tu URL remota en RemoteContentConfig para actualizar desde GitHub Pages."
+                        syncMessage = strings.offlineAvailable
                     )
                 }
                 is SyncResult.Error -> {
                     _uiState.value = _uiState.value.copy(
                         isSyncing = false,
-                        syncMessage = "Sin conexión: usando contenido guardado (${result.message})"
+                        syncMessage = strings.syncOfflineError(result.message)
                     )
                 }
             }
@@ -139,9 +156,6 @@ class MissionViewModel(application: Application) : AndroidViewModel(application)
         return null
     }
 
-    /**
-     * Encuentra el relato correspondiente al sábado actual o al próximo sábado.
-     */
     fun getFeaturedStory(stories: List<MissionStory>): Pair<MissionStory, Boolean>? {
         if (stories.isEmpty()) return null
         val todayIso = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())

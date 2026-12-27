@@ -10,7 +10,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -70,6 +69,7 @@ import androidx.compose.ui.unit.sp
 import misionero.y.rumbo.data.UserPrefsState
 import misionero.y.rumbo.model.MissionStory
 import misionero.y.rumbo.model.ReaderTheme
+import misionero.y.rumbo.ui.AppStrings
 import misionero.y.rumbo.ui.components.imageOutlineColor
 import misionero.y.rumbo.ui.components.pressScale
 import misionero.y.rumbo.ui.components.storyPhotoRes
@@ -97,6 +97,7 @@ fun StoryReaderScreen(
     previousStory: MissionStory?,
     nextStory: MissionStory?,
     userPrefs: UserPrefsState,
+    strings: AppStrings,
     onBack: () -> Unit,
     onNavigateToStory: (String) -> Unit,
     onToggleRead: () -> Unit,
@@ -165,7 +166,7 @@ fun StoryReaderScreen(
                 TopAppBar(
                     title = {
                         Text(
-                            text = "Semana ${story.weekNumber} · ${story.dateLabel}",
+                            text = "${strings.weekPrefix} ${story.weekNumber} · ${story.dateLabel}",
                             style = MaterialTheme.typography.labelLarge,
                             color = mutedColor
                         )
@@ -174,7 +175,7 @@ fun StoryReaderScreen(
                         IconButton(onClick = onBack) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                                contentDescription = "Volver",
+                                contentDescription = null,
                                 tint = textColor
                             )
                         }
@@ -183,19 +184,19 @@ fun StoryReaderScreen(
                         IconButton(onClick = { showAppearanceSheet = true }) {
                             Icon(
                                 imageVector = Icons.Outlined.TextFields,
-                                contentDescription = "Ajustes de lectura",
+                                contentDescription = strings.readerSettingsTitle,
                                 tint = textColor
                             )
                         }
                         IconButton(onClick = {
                             val shareText = buildString {
-                                append("Relato Misionero — ${story.dateLabel} (${story.country})\n")
-                                append("«${story.title}»\n\n")
+                                append(strings.shareHeader(story.dateLabel, story.country))
+                                append("\n«${story.title}»\n\n")
                                 if (story.summary.isNotBlank()) {
                                     append("${story.summary}\n\n")
                                 }
                                 if (story.videoUrl.isNotBlank()) {
-                                    append("Video Mission Spotlight: ${story.videoUrl}\n")
+                                    append("${strings.shareVideoPrefix} ${story.videoUrl}\n")
                                 }
                             }
                             val intent = Intent(Intent.ACTION_SEND).apply {
@@ -203,11 +204,11 @@ fun StoryReaderScreen(
                                 putExtra(Intent.EXTRA_SUBJECT, story.title)
                                 putExtra(Intent.EXTRA_TEXT, shareText)
                             }
-                            context.startActivity(Intent.createChooser(intent, "Compartir relato"))
+                            context.startActivity(Intent.createChooser(intent, strings.shareChooserTitle))
                         }) {
                             Icon(
                                 imageVector = Icons.Outlined.Share,
-                                contentDescription = "Compartir",
+                                contentDescription = strings.shareChooserTitle,
                                 tint = textColor
                             )
                         }
@@ -233,7 +234,6 @@ fun StoryReaderScreen(
                 .padding(horizontal = 22.dp, vertical = 20.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            // Title leads directly
             Text(
                 text = story.title,
                 style = MaterialTheme.typography.headlineMedium,
@@ -241,7 +241,6 @@ fun StoryReaderScreen(
                 lineHeight = 33.sp
             )
 
-            // Protagonist + portrait + metadata row
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -271,8 +270,8 @@ fun StoryReaderScreen(
                     )
                     Text(
                         text = buildString {
-                            append("Sábado ${story.dateLabel} · ${story.estimatedMinutes} min de lectura")
-                            if (story.isThirteenthSabbath) append(" · 13.º Sábado")
+                            append("${strings.sabbathPrefix} ${story.dateLabel} · ${story.estimatedMinutes} ${strings.minRead}")
+                            if (story.isThirteenthSabbath) append(" · ${strings.thirteenthSabbath}")
                         },
                         style = MaterialTheme.typography.labelMedium,
                         color = mutedColor
@@ -280,7 +279,6 @@ fun StoryReaderScreen(
                 }
             }
 
-            // Inline video bar (clean, restrained)
             if (story.videoUrl.isNotBlank()) {
                 Row(
                     modifier = Modifier
@@ -301,7 +299,7 @@ fun StoryReaderScreen(
                         modifier = Modifier.size(20.dp)
                     )
                     Text(
-                        text = "Ver video oficial de Mission Spotlight",
+                        text = strings.watchSpotlightBanner,
                         style = MaterialTheme.typography.labelLarge,
                         color = textColor,
                         modifier = Modifier.weight(1f)
@@ -311,7 +309,6 @@ fun StoryReaderScreen(
 
             HorizontalDivider(thickness = 0.5.dp, color = dividerColor)
 
-            // Long-form serif story paragraphs
             story.paragraphs.forEach { paragraph ->
                 Text(
                     text = paragraph,
@@ -322,7 +319,6 @@ fun StoryReaderScreen(
                 )
             }
 
-            // Cápsula informativa on subtle surface
             if (story.fastFacts.isNotEmpty()) {
                 Column(
                     modifier = Modifier
@@ -333,7 +329,7 @@ fun StoryReaderScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Text(
-                        text = "Cápsula informativa",
+                        text = strings.fastFactsTitle,
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = textColor
@@ -361,7 +357,6 @@ fun StoryReaderScreen(
                 }
             }
 
-            // Offering note
             if (story.offeringNote.isNotBlank()) {
                 Column(
                     modifier = Modifier
@@ -370,7 +365,7 @@ fun StoryReaderScreen(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
-                        text = "Ofrenda misionera",
+                        text = strings.offeringTitle,
                         style = MaterialTheme.typography.labelLarge,
                         color = accentColor
                     )
@@ -385,7 +380,6 @@ fun StoryReaderScreen(
 
             HorizontalDivider(thickness = 0.5.dp, color = dividerColor)
 
-            // Mark as read button
             Button(
                 onClick = onToggleRead,
                 interactionSource = markInteraction,
@@ -406,12 +400,11 @@ fun StoryReaderScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (isRead) "Marcado como leído" else "Marcar como leído",
+                    text = if (isRead) strings.markedAsRead else strings.markAsRead,
                     style = MaterialTheme.typography.labelLarge
                 )
             }
 
-            // Prev / Next navigation
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -428,7 +421,7 @@ fun StoryReaderScreen(
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Semana ${previousStory.weekNumber}")
+                        Text("${strings.weekPrefix} ${previousStory.weekNumber}")
                     }
                 }
                 if (nextStory != null) {
@@ -437,7 +430,7 @@ fun StoryReaderScreen(
                         shape = RoundedCornerShape(8.dp),
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Semana ${nextStory.weekNumber}")
+                        Text("${strings.weekPrefix} ${nextStory.weekNumber}")
                         Spacer(modifier = Modifier.width(6.dp))
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.ArrowForward,
@@ -461,7 +454,7 @@ fun StoryReaderScreen(
                 verticalArrangement = Arrangement.spacedBy(18.dp)
             ) {
                 Text(
-                    text = "Ajustes de lectura",
+                    text = strings.readerSettingsTitle,
                     style = MaterialTheme.typography.titleLarge
                 )
 
@@ -471,7 +464,7 @@ fun StoryReaderScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Tamaño de letra (${userPrefs.fontSizeSp.toInt()} pt)",
+                        text = strings.fontSizeLabel(userPrefs.fontSizeSp.toInt()),
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -488,7 +481,7 @@ fun StoryReaderScreen(
 
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Fondo del lector",
+                        text = strings.readerBackgroundLabel,
                         style = MaterialTheme.typography.bodyLarge
                     )
                     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
@@ -501,7 +494,7 @@ fun StoryReaderScreen(
                                     count = ReaderTheme.entries.size
                                 )
                             ) {
-                                Text(theme.labelEs)
+                                Text(strings.themeLabel(theme))
                             }
                         }
                     }
@@ -514,11 +507,11 @@ fun StoryReaderScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Mantener pantalla encendida",
+                            text = strings.keepScreenOnTitle,
                             style = MaterialTheme.typography.bodyLarge
                         )
                         Text(
-                            text = "Evita que se bloquee mientras lees en la iglesia",
+                            text = strings.keepScreenOnSubtitle,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

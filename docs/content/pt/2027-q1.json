@@ -1,0 +1,471 @@
+{
+  "quarterId": "2027-q1",
+  "year": 2027,
+  "quarter": 1,
+  "language": "pt",
+  "title": "1.º Trimestre 2027",
+  "subtitle": "Fiel a qualquer custo",
+  "division": "Divisão Africana Centro-Ocidental",
+  "divisionSummary": "Supervisiona a obra da Igreja Adventista do Sétimo Dia em 22 países e territórios da África Ocidental e Central, com mais de 507 milhões de habitantes e 1.084.574 membros adventistas (1 para cada 468 pessoas).",
+  "editorNote": "Ao iniciarmos 2027, a igreja mundial celebra o UmaVoz27, uma campanha global de evangelismo em comemoração aos dois mil anos do batismo de Jesus. As histórias deste trimestre vêm da Costa do Marfim, de Cabo Verde e da Guiné Equatorial.",
+  "videoPlaylistUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+  "projects": [
+    {
+      "country": "Costa do Marfim",
+      "city": "Abidjan",
+      "title": "Centro de influência na escola secundária internacional bilíngue Príncipe Emmanuel"
+    },
+    {
+      "country": "Cabo Verde",
+      "city": "Praia",
+      "title": "Clínica de saúde e primeira escola secundária adventista do sétimo dia"
+    },
+    {
+      "country": "Guiné Equatorial",
+      "city": "Bata",
+      "title": "Escola primária Príncipe Emmanuel"
+    }
+  ],
+  "divisionStats": {
+    "churches": 5478,
+    "companies": 5530,
+    "members": 1084574,
+    "population": 507859001
+  },
+  "adults": [
+    {
+      "id": "2027-q1-adults-01",
+      "weekNumber": 1,
+      "sabbathDate": "2027-01-02",
+      "dateLabel": "2 de janeiro",
+      "country": "Costa do Marfim",
+      "countryCode": "CI",
+      "title": "Fiel a qualquer custo",
+      "protagonist": "Sylvester",
+      "summary": "Um estudante de Engenharia Estatística em Abidjan decide honrar o sábado apesar da ameaça de expulsão.",
+      "paragraphs": [
+        "Quando fui admitido na Escola Nacional Superior de Estatística e Economia Aplicada (ENSEA), em Abidjan, senti que um sonho havia se realizado. Estudantes de países francófonos de toda a África disputaram um exame rigoroso, e pela graça de Deus fui aprovado para o curso de Engenharia Estatística.",
+        "A ENSEA possui regras rígidas e aulas de segunda a sábado. No primeiro ano, com medo de reprovar, assisti às aulas de sábado. Então percebi que outro estudante adventista nunca ia às aulas no sábado — e mesmo assim avançava sem problemas.",
+        "O exemplo dele me fez refletir: se meu amigo consegue ser fiel a Deus e ter sucesso, por que eu não? Decidi não assistir mais às aulas aos sábados. A prova mais difícil veio no último ano, quando muitos professores só davam aulas aos sábados.",
+        "A administração me chamou e avisou que eu já tinha quarenta horas de faltas e poderia ser expulso. Quase todos os sábados recebia novas advertências, mas mantive minha decisão. Concluí todas as disciplinas, estágios e defendi minha tese.",
+        "Uma semana depois, compareci ao comitê disciplinar. Às nove da noite, comunicaram a decisão: normalmente eu seria expulso, mas decidiram não fazê-lo, exigindo apenas três meses adicionais de estágio antes de entregar meu diploma.",
+        "Sem dinheiro para moradia, orei — e Deus proveu um quarto e cuidou de mim dia após dia. Os professores passaram a me chamar de «pastor» pelo meu testemunho. Antes mesmo de terminar o estágio, três empresas me ofereceram emprego. Hoje trabalho para o grupo Teyliom e sei que sempre vale a pena permanecer fiel a Deus."
+      ],
+      "fastFacts": [
+        "A Costa do Marfim conta com 121 igrejas adventistas, 147 grupos e 13.685 membros em uma população de 31.526.000 habitantes (1 membro para cada 2.304 pessoas).",
+        "A Igreja Adventista do Sétimo Dia foi oficialmente estabelecida na Costa do Marfim em 1946 pelos missionários Gordon M. Ellstrom e James L. Jesperson."
+      ],
+      "offeringNote": "Parte da oferta deste trimestre ajudará a construir escolas adventistas na Costa do Marfim, em Cabo Verde e na Guiné Equatorial.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-adults-02",
+      "weekNumber": 2,
+      "sabbathDate": "2027-01-09",
+      "dateLabel": "9 de janeiro",
+      "country": "Costa do Marfim",
+      "countryCode": "CI",
+      "title": "Adventistas por toda parte",
+      "protagonist": "Danielle",
+      "summary": "Uma auditora interna percebe como Deus colocou adventistas em seu caminho na Costa do Marfim, no Senegal e no Benin.",
+      "paragraphs": [
+        "Olhando para trás, percebo que Deus já me guiava muito antes de eu saber. Como auditora interna, fui designada para auditar a ADRA no oeste da Costa do Marfim e fiquei impressionada com a união, gentileza e alegria da equipe.",
+        "Mais tarde, morando no Senegal com minha filha Zoe, matriculei-a em uma ótima escola sem saber que era adventista. Quando ela disse que não queria mais comer carne, decidi mudá-la de escola no ano seguinte — mas Deus ainda não havia terminado comigo.",
+        "Quando me tornei diretora de auditoria interna da World Vision, minha professora de inglês também era adventista do sétimo dia. Como auditora, gosto de verificar tudo: comecei a estudar o Manual da Igreja e a Bíblia, e logo me convenci de ter encontrado a verdade.",
+        "Deixei de trabalhar aos sábados e visitei uma igreja adventista no Benin, onde fui acolhida com tanto carinho que soube ter encontrado minha igreja. De volta a Abidjan, o pastor organizou transporte para meus filhos irem à igreja quando eu viajava. Em setembro de 2023, eu e meus filhos fomos batizados."
+      ],
+      "fastFacts": [
+        "Embora Abidjan seja a maior cidade da Costa do Marfim, a capital oficial é Yamoussoukro.",
+        "O idioma oficial é o francês, mas cerca de 78 línguas locais são faladas no país.",
+        "A Costa do Marfim é o maior exportador mundial de cacau."
+      ],
+      "offeringNote": "Esta história mostra o poder do testemunho unido da igreja — o coração da campanha UmaVoz27.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-adults-03",
+      "weekNumber": 3,
+      "sabbathDate": "2027-01-16",
+      "dateLabel": "16 de janeiro",
+      "country": "Costa do Marfim",
+      "countryCode": "CI",
+      "title": "O fogo que nunca se espalhou",
+      "protagonist": "Eugène",
+      "summary": "Um pioneiro de Missão Global esquece uma panela no fogão aceso por mais de oito horas enquanto distribui livros missionários.",
+      "paragraphs": [
+        "Eugène serve como pioneiro de Missão Global no norte da Costa do Marfim. Certa manhã, por volta das sete horas, colocou comida no fogão a gás para aquecer antes de sair para distribuir exemplares de O Grande Conflito. Na pressa para se encontrar com o administrador de um hospital, saiu correndo e esqueceu o fogão aceso.",
+        "Durante todo o dia, distribuiu livros em repartições públicas e conversou com as pessoas. Várias vezes pensou que estava esquecendo algo, e orou em silêncio: «Jesus, se és Tu me lembrando de algo, por favor cuida disso».",
+        "Perto das quatro da tarde — mais de oito horas depois — lembrou-se da panela no fogo! Correu pela cidade até que um amigo de moto o levou para casa. Com as mãos trêmulas, abriu a porta da cozinha esperando ver fumaça e chamas.",
+        "O fogão ainda estava aceso e a chama ardia sob a panela, mas nada havia se incendiado — e, de forma milagrosa, ainda havia água dentro da panela! Impressionado com o livramento que presenciou, o amigo que o levou de moto decidiu estudar a Bíblia e foi batizado."
+      ],
+      "fastFacts": [
+        "A Missão da Costa do Marfim foi organizada em 1952 com uma única igreja e cem membros.",
+        "A Escola Secundária Adventista de Bouaké fica no território da Associação Sudeste."
+      ],
+      "offeringNote": "Oremos pelos pioneiros de Missão Global que levam o evangelho a regiões desafiadoras em todo o mundo.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-adults-04",
+      "weekNumber": 4,
+      "sabbathDate": "2027-01-23",
+      "dateLabel": "23 de janeiro",
+      "country": "Costa do Marfim",
+      "countryCode": "CI",
+      "title": "O folheto que não caiu no esquecimento",
+      "protagonist": "Dalli",
+      "summary": "Um simples folheto entregue em uma livraria leva um professor de Geografia a conhecer a Igreja Adventista.",
+      "paragraphs": [
+        "Quando o pioneiro de Missão Global Dalli chegou à vila de Béago, nos arredores de Abidjan, apenas um pequeno grupo de adventistas se reunia ali. Durante a campanha evangelística Impact WAD, sua equipe entregou um folheto a Kwame, professor de Geografia.",
+        "Movido pela curiosidade, Kwame decidiu assistir «apenas uma vez» — e aquela noite mudou tudo. Ele voltou todas as noites, aprendendo sobre saúde, o sábado e a Palavra de Deus.",
+        "No dia do batismo, a igreja realizou a cerimônia em outro local e Kwame não recebeu o aviso. Ao encontrar a igreja vazia, voltou triste para casa, mas no sábado seguinte olhou o telefone no folheto, ligou e reencontrou Dalli.",
+        "Três meses depois, uniu-se à Igreja Adventista por profissão de fé. Hoje é um dos membros mais ativos da congregação e frequenta os cultos com dois de seus filhos."
+      ],
+      "fastFacts": [
+        "A moeda da Costa do Marfim é o franco CFA da África Ocidental.",
+        "O hino nacional é L’Abidjanaise («A Canção de Abidjan»)."
+      ],
+      "offeringNote": "Suas ofertas deste trimestre ajudam a construir escolas adventistas na Divisão Africana Centro-Ocidental.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-adults-05",
+      "weekNumber": 5,
+      "sabbathDate": "2027-01-30",
+      "dateLabel": "30 de janeiro",
+      "country": "Cabo Verde",
+      "countryCode": "CV",
+      "title": "O poder da oração",
+      "protagonist": "Ivanildo",
+      "summary": "Após entrar em coma por dez dias em Gana e ser dado como morto, Deus responde a uma corrente mundial de oração.",
+      "paragraphs": [
+        "Cresci na ilha de Santiago, em Cabo Verde, e aos dezessete anos conheci a Palabra de Deus, sendo batizado meses depois. Sentindo o chamado para o ministério, viajei para estudar Teologia na Universidade Valley View, em Gana.",
+        "Durante as férias em Kumasi, adoeci gravemente e entrei em um coma profundo que durou dez dias. Uma rede mundial de intercessão se formou em jejum e oração pela minha vida.",
+        "Meu quadro tornou-se crítico. Um médico examinou meu pulso, não encontrou sinais vitais e declarou: «Lopes morreu». Enquanto me colocavam na maca para o necrotério, um amigo continuou orando intensamente — e, para espanto do médico, comecei a mover as mãos e os pés!",
+        "Recuperei-me milagrosamente, concluí meus estudos e servi como pastor em Cabo Verde e nos Estados Unidos. Quando me perguntam qual foi o maior milagre da minha vida, respondo: o dia em que encontrei Jesus e Sua Palavra."
+      ],
+      "fastFacts": [
+        "Cabo Verde possui 50 igrejas adventistas, 25 grupos e 10.736 membros em uma população de 525.000 habitantes (1 adventista para cada 49 pessoas).",
+        "Antonio Gomez levou a mensagem dos três anjos a Cabo Verde em 1933."
+      ],
+      "offeringNote": "Sua oferta apoia a construção de três escolas adventistas em Cabo Verde, Costa do Marfim e Guiné Equatorial.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-adults-06",
+      "weekNumber": 6,
+      "sabbathDate": "2027-02-06",
+      "dateLabel": "6 de fevereiro",
+      "country": "Cabo Verde",
+      "countryCode": "CV",
+      "title": "Da prisão para a igreja",
+      "protagonist": "Adilson",
+      "summary": "Em uma cela disciplinar de segurança máxima, Adilson ouve hinos adventistas que transformam sua vida para sempre.",
+      "paragraphs": [
+        "Aos treze anos, Adilson entrou para uma gangue e acabou preso. Mesmo na prisão, continuou vendendo drogas até ser enviado por vinte e cinco dias para uma cela disciplinar de segurança máxima.",
+        "Aquela cela ficava perto do salão onde a Igreja Adventista realizava cultos aos sábados para os detentos. Ouvindo os hinos e sermões através das paredes, o coração de Adilson foi tocado. Ao sair do isolamento, participou do culto no sábado seguinte, estudou a Bíblia e foi batizado na prisão.",
+        "Após conquistar a liberdade, afastou-se por um ano e sobreviveu a três acidentes graves. No último, clamou a Deus por uma nova chance. Casou-se com Solange — que também conhecera na prisão — e ambos entregaram a vida a Cristo na Igreja Adventista de Bela Vista, em Praia.",
+        "Hoje Adilson serve como ancião e missionário leigo, e Solange como secretária da igreja, levando esperança a jovens em situação de risco."
+      ],
+      "fastFacts": [
+        "Cabo Verde é formado por dez ilhas e oito ilhéus na costa ocidental da África.",
+        "A capital é Praia, na ilha de Santiago, e o idioma oficial é o português."
+      ],
+      "offeringNote": "Agradecemos seu apoio generoso para construir escolas adventistas na Divisão Africana Centro-Ocidental.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-adults-07",
+      "weekNumber": 7,
+      "sabbathDate": "2027-02-13",
+      "dateLabel": "13 de fevereiro",
+      "country": "Cabo Verde",
+      "countryCode": "CV",
+      "title": "De campeão de ciclismo a campeão de Cristo",
+      "protagonist": "Elton",
+      "summary": "O campeão nacional de ciclismo de Cabo Verde deixa as corridas aos sábados e o ocultismo para servir a Jesus.",
+      "paragraphs": [
+        "Nascido na ilha de Santo Antão, Elton conquistou o campeonato nacional de ciclismo de Cabo Verde em 2008. Durante uma corrida na ilha do Fogo, hospedou-se com uma família adventista e notou a paz com que recebiam o sábado.",
+        "De volta para casa, porém, envolveu-se profundamente com práticas ocultistas. Um adventista chamado Fernandes passou a visitá-lo com perseverança — chegando a encontrá-lo escondido em um chiqueiro para abrir a Bíblia e falar do amor purificador de Jesus.",
+        "Elton começou a estudar a Bíblia, mas ainda competia aos sábados. Em um sábado, prestes a vencer uma prova, sofreu uma queda violenta que partiu seu capacete ao meio. No hospital, entendeu que era hora de entregar-se por completo a Deus.",
+        "Decidiu deixar de buscar troféus para ser um campeão de Cristo. Convidou sua namorada Andreia à igreja; casaram-se e desceram juntos às águas do batismo no dia seguinte."
+      ],
+      "fastFacts": [
+        "O primeiro pastor adventista a chegar a Cabo Verde foi Alberto Raposo, em 1935.",
+        "O primeiro batismo nas ilhas aconteceu em março de 1936."
+      ],
+      "offeringNote": "Quem você pode aproximar de Jesus neste ano através do UmaVoz27?",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-adults-08",
+      "weekNumber": 8,
+      "sabbathDate": "2027-02-20",
+      "dateLabel": "20 de fevereiro",
+      "country": "Cabo Verde",
+      "countryCode": "CV",
+      "title": "Nunca longe demais",
+      "protagonist": "Natálio",
+      "summary": "Após vinte e três anos preso ao vício em drogas, um convite para uma série evangelística transforma o destino de Natálio.",
+      "paragraphs": [
+        "Hoje os vizinhos conhecem Natálio como um pintor respeitado, esposo dedicado e fiel adventista. Mas durante vinte e três anos ele viveu aprisionado pelo vício em crack e outras drogas, perdendo sua casa e seus bens.",
+        "Criado em um lar adventista em Cabo Verde, havia se afastado na juventude. Um dia, alguém o convidou para uma campanha evangelística em Palmarejo, na capital Praia. Esgotado, ele aceitou — e compreendeu que precisava do poder de Deus.",
+        "A recuperação foi uma batalha diária. Em um momento de forte tentação, trancou-se em casa e clamou ao Senhor. Oração após oração, o Espírito Santo o fortaleceu até que as correntes de duas décadas se rompessem.",
+        "Hoje sua mensagem é clara: ninguém está longe demais para ser alcançado por Deus. A liberdade é possível pela fé em Cristo."
+      ],
+      "fastFacts": [
+        "A moeda de Cabo Verde é o escudo cabo-verdiano.",
+        "O hino nacional é o Cântico da Liberdade."
+      ],
+      "offeringNote": "Sua oferta ajuda a construir a primeira escola secundária adventista de Cabo Verde, oferecendo um ambiente seguro para os jovens.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-adults-09",
+      "weekNumber": 9,
+      "sabbathDate": "2027-02-27",
+      "dateLabel": "27 de fevereiro",
+      "country": "Guiné Equatorial",
+      "countryCode": "GQ",
+      "title": "Encontrei o caminho de volta",
+      "protagonist": "Julio",
+      "summary": "Um jovem talentoso que se afastou da igreja descobre em uma escola adventista que Deus sempre está de braços abertos.",
+      "paragraphs": [
+        "Criado em uma família adventista na Guiné Equatorial, amava a música e o canto. Aos poucos, os aplausos fora da igreja me afastaram de Deus e da minha família, deixando um profundo vazio no coração.",
+        "Mudei-me para outra cidade em busca de um recomeço e matriculei-me em uma escola apenas para concluir os estudos — que acabou sendo uma escola adventista. Com o carinho dos professores e uma semana de oração, Deus me conduziu pacientemente de volta.",
+        "Mais tarde, recebi uma bolsa de estudos em Camarões, onde também ensinava crianças. Um pequeno aluno me disse certa vez: «Professor, Deus às vezes não permite algo porque tem um plano melhor para você». Hoje concluo minha graduação em Tecnologia da Informação em Camarões e ensino música, alegre por colocar meus talentos a serviço de Deus."
+      ],
+      "fastFacts": [
+        "A Guiné Equatorial conta com 15 igrejas adventistas, 20 grupos e 2.535 membros em uma população de 1.893.000 habitantes.",
+        "A mensagem adventista chegou ao país nas décadas de 1950 e 1960 por meio de imigrantes africanos."
+      ],
+      "offeringNote": "Oremos pelos estudantes da Guiné Equatorial e pela nova Escola Primária Príncipe Emmanuel em Bata.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-adults-10",
+      "weekNumber": 10,
+      "sabbathDate": "2027-03-06",
+      "dateLabel": "6 de março",
+      "country": "Guiné Equatorial",
+      "countryCode": "GQ",
+      "title": "A Bíblia que não pude ignorar",
+      "protagonist": "Olympio",
+      "summary": "Um pequeno Novo Testamento dado por uma amiga desperta o chamado ministerial do atual secretário executivo da Missão da Guiné Equatorial.",
+      "paragraphs": [
+        "Criado por minha avó em Bata, na Guiné Equatorial, aprendi cedo a trabalhar para ajudar em casa. Já jovem em Malabo, afastei-me de Deus em festas e bebidas.",
+        "Certa noite, conversando com amigos não cristãos, uma jovem me presenteou com um pequeno Novo Testamento de bolso. Desde aquele dia, senti um desejo irresistível de lê-lo diariamente e comecei a orar de joelhos.",
+        "Em um sábado, caminhei pela cidade até ouvir cânticos vindos de uma igreja adventista. Entrei, continuei voltando e logo pedi o batismo. Em um retiro de jovens, Deus me chamou ao ministério pastoral e um membro patrocinou meus estudos de Teologia em Camarões. Desde 2024 sirvo como secretário executivo da Missão da Guiné Equatorial — tudo por causa de uma pequena Bíblia que não pude ignorar."
+      ],
+      "fastFacts": [
+        "A capital da Guiné Equatorial é Ciudad de la Paz (anteriormente Malabo até 2026).",
+        "Os idiomas oficiais da Guiné Equatorial são o espanhol, o francês e o português."
+      ],
+      "offeringNote": "A oferta deste trimestre fortalece a educação adventista na Guiné Equatorial, Costa do Marfim e Cabo Verde.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-adults-11",
+      "weekNumber": 11,
+      "sabbathDate": "2027-03-13",
+      "dateLabel": "13 de março",
+      "country": "Guiné Equatorial",
+      "countryCode": "GQ",
+      "title": "A voz no campo de futebol (Parte 1)",
+      "protagonist": "Simón",
+      "summary": "Enquanto busca um local para abrir uma igreja em Mbini, um pioneiro de Missão Global encontra um adventista afastado há dezoito anos.",
+      "paragraphs": [
+        "Em 2023, os pioneiros de Missão Global Simón e Jordy mudaram-se para Mbini, na Guiné Equatorial, buscando estabelecer uma igreja adventista. Durante semanas não encontravam nenhum local para os cultos.",
+        "Certa tarde, Simón sentiu o impulso de se aproximar de um campo de futebol após uma partida. Ali ajudou um homem embriagado que havia caído. Quando Simón disse ser missionário adventista, o homem começou a chorar: «Eu também sou adventista!».",
+        "Era Andrés. Dezoito anos antes, ele e sua esposa Milagrosa haviam sido batizados em Malabo, mas sem igreja por perto ele caíra no alcoolismo e tornara-se secretamente líder de práticas ocultistas na ilha. (Continua no próximo sábado)."
+      ],
+      "fastFacts": [
+        "Em 1960, José López Gutiérrez e sua esposa chegaram da Espanha como missionários na Guiné Equatorial; a primeira igreja foi organizada em 1962.",
+        "A Missão da Guiné Equatorial administra 12 escolas com mais de 4.500 alunos."
+      ],
+      "offeringNote": "Acompanhe o desfecho desta história no próximo sábado e ore pelos pioneiros de Missão Global.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-adults-12",
+      "weekNumber": 12,
+      "sabbathDate": "2027-03-20",
+      "dateLabel": "20 de março",
+      "country": "Guiné Equatorial",
+      "countryCode": "GQ",
+      "title": "A voz no campo de futebol (Parte 2)",
+      "protagonist": "Andrés e Milagrosa",
+      "summary": "Após uma semana de jejum e oração, Andrés e sua família queimam objetos ritualísticos e entregam sua vida a Cristo.",
+      "paragraphs": [
+        "Os pioneiros Simón e Jordy convidaram Andrés e Milagrosa para uma semana especial de jejum e oração. Em poucos dias, Andrés abandonou o álcool e o fumo, surpreendendo todos os vizinhos.",
+        "Antes do batismo, o pastor Olympio Bonn ajudou Andrés a retirar todos os objetos de ocultismo escondidos no teto da casa — tantos que encheram a traseira de um veículo. No sábado pela manhã, diante de familiares e vizinhos, todos foram queimados e o lar foi ungido em oração.",
+        "Naquele dia, Andrés e Milagrosa foram rebatizados junto com uma de suas filhas e um jovem estudante da Bíblia. Pouco depois, os pioneiros também conseguiram um local de culto em Mbini. Os missionários procuravam um salão; Deus procurava uma família."
+      ],
+      "fastFacts": [
+        "A moeda da Guiné Equatorial é o franco CFA da África Central.",
+        "A Guiné Equatorial tem uma das taxas de alfabetização mais altas da África Subsaariana (95,3 %)."
+      ],
+      "offeringNote": "Apoie os pioneiros de Missão Global que levam o evangelho a lugares sem presença adventista.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-adults-13",
+      "weekNumber": 13,
+      "sabbathDate": "2027-03-27",
+      "dateLabel": "27 de março",
+      "country": "África Ocidental",
+      "countryCode": "AF",
+      "title": "Em busca da verdade",
+      "protagonist": "Ahmed (pseudônimo)",
+      "summary": "Programa do Décimo Terceiro Sábado: Um líder juvenil descobre Jesus em seu livro sagrado, compra uma Bíblia e leva toda a família a Cristo.",
+      "paragraphs": [
+        "Criado em uma família profundamente religiosa, Ahmed presidiu uma associação juvenil na escola, mas raramente lia o livro sagrado de sua fé. Anos depois, comprou um belo exemplar e ficou surpreso ao encontrar menções a Jesus, Maria e Jacó.",
+        "Curioso, comprou uma Bíblia e participou de um seminário sobre o Apocalipse. Ao entrar pela primeira vez em uma igreja adventista para receber seu certificado, sentiu seu coração tocado. Pouco depois, sentiu um chamado claro de Deus para seguir a Cristo.",
+        "Apesar das tensões culturais, continuou estudando a Bíblia e foi batizado. Ao compartilhar as Escrituras em casa, sua esposa também aceitou Jesus e foi batizada, e hoje todos os seus filhos são adventistas.",
+        "Somente no céu veremos todo o fruto de nossas amizades, publicações e ofertas do décimo terceiro sábado."
+      ],
+      "fastFacts": [
+        "A oferta deste décimo terceiro sábado apoia projetos em Abidjan (Costa do Marfim), Praia (Cabo Verde) e Bata (Guiné Equatorial).",
+        "O próximo trimestre (2.º trimestre 2027) destacará a Divisão Sul-Asiática (Índia)."
+      ],
+      "offeringNote": "Feliz Décimo Terceiro Sábado! Obrigado por sua oferta generosa para a Divisão Africana Centro-Ocidental.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": true
+    }
+  ],
+  "children": [
+    {
+      "id": "2027-q1-children-01",
+      "weekNumber": 1,
+      "sabbathDate": "2027-01-02",
+      "dateLabel": "2 de janeiro",
+      "country": "Camarões e Guiné Equatorial",
+      "countryCode": "GQ",
+      "title": "Somos os Desbravadores",
+      "protagonist": "José",
+      "summary": "José descobre a fé adventista e o amor de Jesus através do Clube de Desbravadores.",
+      "paragraphs": [
+        "Esta história do Informativo Infantil do 1.º trimestre de 2027 nos leva a Camarões e à Guiné Equatorial, onde José aprende no Clube de Desbravadores a amar a Jesus e servir aos outros."
+      ],
+      "fastFacts": [
+        "Este trimestre destaca a Divisão Africana Centro-Ocidental.",
+        "As ofertas das crianças ajudam a construir escolas adventistas na Costa do Marfim, Cabo Verde e Guiné Equatorial."
+      ],
+      "offeringNote": "Lembre-se de trazer sua oferta missionária todo sábado para ajudar crianças da África Ocidental.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-children-02",
+      "weekNumber": 2,
+      "sabbathDate": "2027-01-09",
+      "dateLabel": "9 de janeiro",
+      "country": "Costa do Marfim",
+      "countryCode": "CI",
+      "title": "Um Deus especial",
+      "protagonist": "Naomi",
+      "summary": "Naomi experimenta o cuidado e a proteção de Deus através da oração na Costa do Marfim.",
+      "paragraphs": [
+        "Na Costa do Marfim, Naomi aprende que pode conversar com Jesus em oração a qualquer momento e confiar que Deus ouve e protege Seus filhos."
+      ],
+      "fastFacts": [
+        "A Costa do Marfim é o maior produtor mundial de cacau — o principal ingrediente do chocolate!"
+      ],
+      "offeringNote": "Sua oferta ajuda a fortalecer o Centro de Influência na escola de Abidjan.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-children-03",
+      "weekNumber": 3,
+      "sabbathDate": "2027-01-16",
+      "dateLabel": "16 de janeiro",
+      "country": "Costa do Marfim",
+      "countryCode": "CI",
+      "title": "Uma vida transformada",
+      "protagonist": "Saint-Clair",
+      "summary": "A alegria de Saint-Clair ao entregar seu coração a Jesus e ser batizado.",
+      "paragraphs": [
+        "Saint-Clair descobre como Jesus transforma nosso coração e nos dá paz e alegria verdadeira quando escolhemos segui-Lo todos os dias."
+      ],
+      "fastFacts": [
+        "Abidjan é a maior cidade da Costa do Marfim e Yamoussoukro é a capital."
+      ],
+      "offeringNote": "Oremos pelas crianças e famílias da Costa do Marfim.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-children-04",
+      "weekNumber": 4,
+      "sabbathDate": "2027-01-23",
+      "dateLabel": "23 de janeiro",
+      "country": "Costa do Marfim",
+      "countryCode": "CI",
+      "title": "Conhecendo melhor a Jesus",
+      "protagonist": "Favour",
+      "summary": "De uma classe bíblica infantil em Abidjan a professora da Escola Sabatina.",
+      "paragraphs": [
+        "Favour começou participando de uma classe bíblica para crianças em Abidjan e descobriu como é maravilhoso aprender da Bíblia e ensinar outras crianças sobre Jesus."
+      ],
+      "fastFacts": [
+        "Mais de 13.600 adventistas adoram a Deus todo sábado na Costa do Marfim."
+      ],
+      "offeringNote": "Obrigado por suas ofertas semanais da Escola Sabatina.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-children-05",
+      "weekNumber": 5,
+      "sabbathDate": "2027-01-30",
+      "dateLabel": "30 de janeiro",
+      "country": "Costa do Marfim",
+      "countryCode": "CI",
+      "title": "Não precisa discutir",
+      "protagonist": "Marc",
+      "summary": "Marc aprende a responder com paciência e bondade diante da oposição familiar à sua fé.",
+      "paragraphs": [
+        "Marc descobre que a melhor forma de falar de Jesus não é discutindo, mas mostrando o amor, a paciência e o respeito que Jesus ensina na Bíblia."
+      ],
+      "fastFacts": [
+        "Cabo Verde é formado por dez ilhas principais na costa ocidental da África."
+      ],
+      "offeringNote": "Oremos pelas crianças que testemunham com amor para suas famílias.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    },
+    {
+      "id": "2027-q1-children-06",
+      "weekNumber": 6,
+      "sabbathDate": "2027-02-06",
+      "dateLabel": "6 de fevereiro",
+      "country": "Costa do Marfim",
+      "countryCode": "CI",
+      "title": "Um convite para a Escola Cristã de Férias",
+      "protagonist": "Crianças da Costa do Marfim",
+      "summary": "Como um convite para a Escola Cristã de Férias e as orações de uma avó aproximam as crianças de Jesus.",
+      "paragraphs": [
+        "Através dos cânticos, histórias bíblicas e amizades da Escola Cristã de Férias, muitas crianças ouvem pela primeira vez o quanto Jesus as ama."
+      ],
+      "fastFacts": [
+        "As Escolas Cristãs de Férias reúnem milhares de crianças todos os anos na África Ocidental."
+      ],
+      "offeringNote": "Sua oferta apoia a educação cristã em toda a Divisão Africana Centro-Ocidental.",
+      "videoUrl": "https://adventistmission.org/mission-awareness/mission-spotlight/weekly",
+      "isThirteenthSabbath": false
+    }
+  ]
+}
