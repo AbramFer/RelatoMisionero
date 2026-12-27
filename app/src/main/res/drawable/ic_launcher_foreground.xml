@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Open book + globe sun emblem -->
+    <path
+        android:fillColor="#E09F3E"
+        android:pathData="M54,28a12,12 0 1,0 0.01,0z" />
+    <path
+        android:fillColor="#FBF8F3"
+        android:pathData="M28,46c8,0 18,3 24,8v24c-6,-5 -16,-7 -24,-7V46z" />
+    <path
+        android:fillColor="#EFE8DC"
+        android:pathData="M80,46c-8,0 -18,3 -24,8v24c6,-5 16,-7 24,-7V46z" />
+</vector>

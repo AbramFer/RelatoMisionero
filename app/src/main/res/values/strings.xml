@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Relato Misionero</string>
+    <string name="tab_adults">Adultos</string>
+    <string name="tab_children">Infantil</string>
+    <string name="this_sabbath">Este Sábado</string>
+    <string name="next_sabbath">Próximo Sábado</string>
+    <string name="read_story">Leer relato</string>
+    <string name="watch_video">Ver video</string>
+    <string name="fast_facts">Cápsula informativa</string>
+    <string name="offering_projects">Proyectos del trimestre</string>
+    <string name="mark_as_read">Marcar como leído</string>
+    <string name="marked_read">Leído</string>
+    <string name="share_story">Compartir relato</string>
+    <string name="sync_content">Sincronizar</string>
+    <string name="keep_screen_on">Mantener pantalla encendida</string>
+</resources>
